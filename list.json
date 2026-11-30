@@ -46,15 +46,15 @@
       "kind": [
         "extension"
       ],
-      "version": "0.3.0",
-      "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.0/boards",
+      "version": "0.3.1",
+      "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.1/boards",
       "cover": "cover.webp",
       "asset": {
-        "tag": "v0.3.0",
-        "sha256": "c9463014284fdd41886405d1eb2a6b92d8a9421a4f9c36346be42401a43bf207"
+        "tag": "v0.3.1",
+        "sha256": "3454e86c02af047ce08d79678c4a710587a0ebce9e494c63cada2394972b87cd"
       },
       "review": {
-        "commit": "8bf9a281aeb6268991ca00c2252249415909f256",
+        "commit": "5fc6497850fd6e3cc05e6dd2c8669032bc0424a4",
         "note": {
           "summary": "Boards lets you keep shared notes and checklists beside each conversation, on one shared Chat board for quick thoughts across Chats, or both — viewed as draggable cards or edited as Markdown in your vault. It runs locally in your browser and uses a scheduled Python script on your server to clean up expired items.",
           "touches": [
@@ -69,7 +69,7 @@
             "Can open a new conversation composer draft pre-filled with a quoted card (`chat.draft`) when you choose Start a thread from a card's menu",
             "Adds Thread boards and Chat board switches under Settings → Plugins → Boards",
             "Projects board Markdown files in the Files viewer so inline HTML metadata comments and YAML frontmatter are hidden while editing",
-            "Creates and updates `Boards/Chat board.md` and a board Markdown file for each conversation, and automatically deletes lines whose `until YYYY-MM-DD` expiry date has passed (plus dated lines older than 14 days on the General board)",
+            "Creates and updates `Boards/Chat board.md` and a board Markdown file for each conversation (when Thread boards are enabled), and automatically deletes lines whose `until YYYY-MM-DD` expiry date has passed (plus dated lines older than 14 days on the General board)",
             "Stores unsaved board drafts temporarily in browser `sessionStorage`"
           ],
           "worth_knowing": [
@@ -78,16 +78,14 @@
             "On the General board, any line starting with a `YYYY-MM-DD` date that does not have an explicit `until` date is automatically deleted after 14 days by the daily schedule, unless its SHA-256 digest is listed in `keep-dated-lines.json` in the plugin data folder."
           ],
           "changed": [
-            "Nothing widened in what the plugin reaches since 0.2.0.",
-            "Adds a Start a thread action to each card's menu that opens an unsent composer draft quoting the card (selecting the authoring agent if an active persona wrote the card, or no agent otherwise).",
-            "New notes are now plain bullets by default, with an inline checkbox toggle in the add form and Add checkbox / Remove checkbox actions in each card's menu.",
-            "Updates the persona prompt instructions so agents write plain bullets unless an item is a checkable task, and updates `expiry.py` to also sweep `+ ` list items."
+            "Nothing widened in what the plugin reaches since 0.3.0.",
+            "Makes the per-conversation board file contribution conditional on the Thread boards setting switch, so turning Thread boards off stops injecting per-thread board paths into conversation prompts and releases the rename/move/delete protection on existing thread board files while leaving the files on disk untouched."
           ],
-          "since": "0.2.0"
+          "since": "0.3.0"
         },
         "folder": "boards",
-        "version": "0.3.0",
-        "reviewed_at": "2026-11-24"
+        "version": "0.3.1",
+        "reviewed_at": "2026-11-30"
       }
     },
     {
