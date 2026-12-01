@@ -2,8 +2,8 @@
   "model": "gemini-4-argon",
   "loam": {
     "repo": "loamhq/loam",
-    "version": "0.2.46",
-    "commit": "6b73f51284ecdc31f49d79584e7d20a30b4525dd"
+    "version": "0.2.47",
+    "commit": "df02b37761c0043f858976f483ba3d1912ed7b94"
   },
   "limits": {
     "context_bytes": 2500000,
