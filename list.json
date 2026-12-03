@@ -12,7 +12,6 @@
       ],
       "version": "1.0.3",
       "link": "https://github.com/michaelhejazi/loam-autumn/tree/v1.0.3",
-      "featured": true,
       "cover": "cover-large.webp",
       "cover_dark": "cover-large-dark.webp",
       "asset": {
@@ -134,6 +133,7 @@
       ],
       "version": "1.2.7",
       "link": "https://github.com/michaelhejazi/loam-dictation/tree/v1.2.7",
+      "featured": true,
       "cover": "cover.webp",
       "review": {
         "commit": "67723c06622a4317d1613bba5fc5af865867904d",
