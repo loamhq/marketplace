@@ -38,6 +38,10 @@ and is honest.
   that needs a provider's key asks for it under `keys`, and Loam hands it
   over. Reading the owner's sign-ins, credential files, the broker's token or
   another plugin's keys is refused, whatever it says it does with them.
+  Discovering another plugin's `plugin.service` through Loam's token-free
+  loopback endpoint (`LOAM_PLUGIN_SERVICES_URL`, `GET /v1/plugin-services` on
+  the plugin gateway) is allowed; reading `LOAM_BROKER_TOKEN_FILE` to query
+  the broker is still refused.
 - **What runs is what was reviewed.** It does not download code and run it,
   load scripts from another host, or `eval` text it fetched. Data it fetches
   is fine; code is not.
