@@ -324,6 +324,52 @@
       }
     },
     {
+      "id": "remarkable",
+      "name": "reMarkable",
+      "description": "Pair your reMarkable with Loam: sync highlights and handwriting into your vault, send typeset EPUBs, and give agents full access to the tablet.",
+      "author": "Michael Hejazi",
+      "kind": [
+        "extension"
+      ],
+      "version": "1.0.1",
+      "link": "https://github.com/michaelhejazi/loam-remarkable/tree/v1.0.1/remarkable",
+      "cover": "cover.webp",
+      "asset": {
+        "tag": "v1.0.1",
+        "sha256": "374713d36e7d445e43560be37e694c1aedc4af89946be1b84684bac2db093d94"
+      },
+      "review": {
+        "commit": "3d9491cadc7c29664e552d0027068228285363a0",
+        "note": {
+          "summary": "Connects your reMarkable tablet to Loam to sync highlights, typed text, and handwritten notes into your vault, typeset and upload EPUBs or PDFs, and let agents browse, read, export, and organize files on the tablet. It runs a local sync server, a 3-minute background check, agent tools, and a loopback service for other plugins.",
+          "touches": [
+            "Contacts webapp-prod.cloud.remarkable.engineering to exchange your one-time pairing code for a device token and refresh session tokens.",
+            "Contacts internal.cloud.remarkable.com to check your account root hash, download document metadata and stroke files, upload PDFs and EPUBs, manage folders and tags, and update reading position.",
+            "Contacts generativelanguage.googleapis.com (or api.openai.com as a fallback) when handwriting transcription is enabled and a Google Gemini or OpenAI key is saved, sending rendered PNG images of handwritten notes or pages along with up to 700 characters of the adjacent book paragraph when available.",
+            "Reads PDFs and EPUBs from your vault (or a local path you pass to the upload tool) and writes synced Markdown notes, exported PDFs or PNGs, and rendered handwriting images into your chosen vault folders.",
+            "Runs a Python server, a scheduled polling script every 3 minutes, Typst typesetting subprocesses, and an agent tool server on your machine, storing pairing tokens and cached blobs in its private plugin folder."
+          ],
+          "may_change": [
+            "Adds a reMarkable section under Settings where you pair your tablet, pick vault folders, and toggle which tablet folders or documents sync into your vault.",
+            "Creates and updates Markdown notes and handwriting PNG attachments in your configured vault folders (defaulting to reMarkable/Documents, reMarkable/Notebooks, and Attachments/remarkable) for items tagged loam or switched on.",
+            "Uploads typeset PDFs or EPUBs, creates, renames, moves, tags, stars, or trashes documents and folders, and updates reading position on your reMarkable tablet when requested by you, an agent, or a connected plugin."
+          ],
+          "worth_knowing": [
+            "Uses reMarkable's unofficial cloud sync protocol directly; if reMarkable changes its protocol, syncing pauses with a status notice until the plugin is updated.",
+            "Agents can read any document or notebook on the paired tablet even if it is not opted into automatic vault sync, while deleting any item that Loam did not upload requires you to explicitly approve it.",
+            "Deleting a document on your tablet never deletes its synced Markdown note in your vault; the plugin appends a removed notice to the note instead.",
+            "EPUB typesetting runs Typst inside a memory-capped user scope when systemd is available so a very large book fails cleanly instead of crashing the plugin server."
+          ],
+          "differences": [
+            "The README says handwriting transcription sends only cropped PNG images to Google Gemini or OpenAI; when transcribing a margin note or inserted page on a mapped document, the plugin also includes up to 700 characters of the adjacent book paragraph in the prompt to help recognize proper nouns."
+          ]
+        },
+        "folder": "remarkable",
+        "version": "1.0.1",
+        "reviewed_at": "2026-12-04"
+      }
+    },
+    {
       "id": "yosemite",
       "name": "Yosemite",
       "description": "Granite walls, meadow grasses and big sky, with the friendly lettering of a park sign.",
