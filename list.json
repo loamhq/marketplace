@@ -88,6 +88,48 @@
       }
     },
     {
+      "id": "reading",
+      "name": "Commonplace",
+      "description": "Listen to your books on walks, mark sentences from the lock screen, and keep every mark and spoken note in one vault note per book.",
+      "author": "Michael Hejazi",
+      "kind": [
+        "app",
+        "extension"
+      ],
+      "version": "1.0.1",
+      "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.0.1/reading",
+      "cover": "cover.webp",
+      "asset": {
+        "tag": "v1.0.1",
+        "sha256": "462c862697712c96cadcf2b6ff24871f339fb8054e50ac384230a9f2813d1cfd"
+      },
+      "review": {
+        "commit": "cd67acbe0500355cc95563363986c9095e17ebcb",
+        "note": {
+          "summary": "Commonplace is a book reader and walking audio player for EPUB and PDF files in your vault. It generates paragraph narration on demand using your Google Gemini or OpenAI key, lets you mark sentences and record spoken or typed notes while listening, and keeps each book's highlights and notes in a single Markdown file beside the book.",
+          "touches": [
+            "Contacts generativelanguage.googleapis.com when a Google Gemini key is configured to voice paragraphs you play or buffer, write short descriptions for figures and tables, and transcribe spoken notes when Dictation is off.",
+            "Contacts api.openai.com as a fallback for paragraph narration and spoken-note transcription when no Google Gemini key is set and an OpenAI key is configured.",
+            "Reads EPUB and PDF files in your chosen vault library folder (defaulting to Books) without modifying the book files.",
+            "Runs a Python web server, a 6-hourly audio cache cleanup task, and agent tools on your server, using local ffmpeg for MP3 encoding and optional local tesseract for scanned PDF OCR.",
+            "Integrates over loopback with the optional Dictation and reMarkable plugins when they are installed and enabled."
+          ],
+          "may_change": [
+            "Adds the Commonplace app icon, a mobile share target for EPUB and PDF files, a loopback library service, and reading tools and prompt guidance for the persona and engineer agents.",
+            "Creates and updates one Markdown note per book (<Title> — notes.md) in your library folder whenever you add or edit marks and notes, and saves uploaded or shared books into that folder.",
+            "Stores library metadata, reading positions, marks, voice preference, and cached figure descriptions in Loam's plugin data folder, plus parsed book maps, covers, extracted figures, and 48-hour cached MP3 clips in private plugin storage."
+          ],
+          "worth_knowing": [
+            "Reading in text view, highlighting, typing notes, and using the agent tools work without any API key; audio narration bills directly to your own Google or OpenAI key for the paragraphs you play or buffer ahead.",
+            "If neither the Dictation plugin nor an API key is available when you use the microphone button, it falls back to your browser's built-in speech recognition service."
+          ]
+        },
+        "folder": "reading",
+        "version": "1.0.1",
+        "reviewed_at": "2026-12-04"
+      }
+    },
+    {
       "id": "deep-forest",
       "name": "Deep Forest",
       "description": "Mossy greens and soft canopy light, for a calmer Loam by day and by night.",
