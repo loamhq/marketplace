@@ -373,15 +373,15 @@
       "kind": [
         "extension"
       ],
-      "version": "1.0.1",
-      "link": "https://github.com/michaelhejazi/loam-remarkable/tree/v1.0.1/remarkable",
+      "version": "1.0.2",
+      "link": "https://github.com/michaelhejazi/loam-remarkable/tree/v1.0.2/remarkable",
       "cover": "cover.webp",
       "asset": {
-        "tag": "v1.0.1",
-        "sha256": "374713d36e7d445e43560be37e694c1aedc4af89946be1b84684bac2db093d94"
+        "tag": "v1.0.2",
+        "sha256": "30135ae5b4ea2eabe89421c314232f7f409127eb2da6d2053edd76db0ce826c3"
       },
       "review": {
-        "commit": "3d9491cadc7c29664e552d0027068228285363a0",
+        "commit": "4e58e69928acf2baf26f6f19c42d641b45fb0832",
         "note": {
           "summary": "Connects your reMarkable tablet to Loam to sync highlights, typed text, and handwritten notes into your vault, typeset and upload EPUBs or PDFs, and let agents browse, read, export, and organize files on the tablet. It runs a local sync server, a 3-minute background check, agent tools, and a loopback service for other plugins.",
           "touches": [
@@ -402,12 +402,13 @@
             "Deleting a document on your tablet never deletes its synced Markdown note in your vault; the plugin appends a removed notice to the note instead.",
             "EPUB typesetting runs Typst inside a memory-capped user scope when systemd is available so a very large book fails cleanly instead of crashing the plugin server."
           ],
-          "differences": [
-            "The README says handwriting transcription sends only cropped PNG images to Google Gemini or OpenAI; when transcribing a margin note or inserted page on a mapped document, the plugin also includes up to 700 characters of the adjacent book paragraph in the prompt to help recognize proper nouns."
-          ]
+          "changed": [
+            "Nothing widened in what the plugin reaches; updates the README to note that handwriting transcription on books sent by Loam includes up to 700 characters of the adjacent book paragraph, and aligns version numbers across package files."
+          ],
+          "since": "1.0.1"
         },
         "folder": "remarkable",
-        "version": "1.0.1",
+        "version": "1.0.2",
         "reviewed_at": "2026-12-04"
       }
     },
