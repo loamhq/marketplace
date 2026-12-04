@@ -1,0 +1,13 @@
+{
+  "id": "reading",
+  "name": "Commonplace",
+  "description": "Listen to your books on walks, mark sentences from the lock screen, and keep every mark and spoken note in one vault note per book.",
+  "author": "Michael Hejazi",
+  "kind": [
+    "app",
+    "extension"
+  ],
+  "version": "1.0.0",
+  "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.0.0/reading",
+  "cover": "cover.webp"
+}
