@@ -1,16 +1,16 @@
 {
   "id": "reading",
-  "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.0.1/reading",
-  "commit": "cd67acbe0500355cc95563363986c9095e17ebcb",
-  "tag": "v1.0.1",
+  "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.0.2/reading",
+  "commit": "afdbe68499902f6d2d3393f9f6904405f710f5e5",
+  "tag": "v1.0.2",
   "folder": "reading",
-  "version": "1.0.1",
-  "reviewed_at": "2026-12-04",
+  "version": "1.0.2",
+  "reviewed_at": "2026-12-05",
   "model": "gemini-4-argon",
   "standards": "dc482f6a9af1",
   "asset": {
-    "tag": "v1.0.1",
-    "sha256": "462c862697712c96cadcf2b6ff24871f339fb8054e50ac384230a9f2813d1cfd"
+    "tag": "v1.0.2",
+    "sha256": "ac15af0d1a6b30c9dd36a8f54817c3e8f3c222f3cbe6ef4e084980a720361458"
   },
   "note": {
     "summary": "Commonplace is a book reader and walking audio player for EPUB and PDF files in your vault. It generates paragraph narration on demand using your Google Gemini or OpenAI key, lets you mark sentences and record spoken or typed notes while listening, and keeps each book's highlights and notes in a single Markdown file beside the book.",
@@ -31,7 +31,9 @@
       "If neither the Dictation plugin nor an API key is available when you use the microphone button, it falls back to your browser's built-in speech recognition service."
     ],
     "differences": [],
-    "changed": [],
-    "since": ""
+    "changed": [
+      "Nothing widened in what the plugin reaches; updates the manifest kind to app only and tightens the keys section in the README."
+    ],
+    "since": "1.0.1"
   }
 }
