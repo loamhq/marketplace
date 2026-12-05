@@ -1,16 +1,16 @@
 {
   "id": "remarkable",
-  "link": "https://github.com/michaelhejazi/loam-remarkable/tree/v1.0.2/remarkable",
-  "commit": "4e58e69928acf2baf26f6f19c42d641b45fb0832",
-  "tag": "v1.0.2",
+  "link": "https://github.com/michaelhejazi/loam-remarkable/tree/v1.0.3/remarkable",
+  "commit": "76f1f5406da2ae811d512039815b494082876562",
+  "tag": "v1.0.3",
   "folder": "remarkable",
-  "version": "1.0.2",
-  "reviewed_at": "2026-12-04",
+  "version": "1.0.3",
+  "reviewed_at": "2026-12-05",
   "model": "gemini-4-argon",
   "standards": "dc482f6a9af1",
   "asset": {
-    "tag": "v1.0.2",
-    "sha256": "30135ae5b4ea2eabe89421c314232f7f409127eb2da6d2053edd76db0ce826c3"
+    "tag": "v1.0.3",
+    "sha256": "8e6d96b4a1c1a2e9288edc3822dd47b599d4e7f21704444a33b4df8d9da4aa35"
   },
   "note": {
     "summary": "Connects your reMarkable tablet to Loam to sync highlights, typed text, and handwritten notes into your vault, typeset and upload EPUBs or PDFs, and let agents browse, read, export, and organize files on the tablet. It runs a local sync server, a 3-minute background check, agent tools, and a loopback service for other plugins.",
@@ -34,8 +34,8 @@
     ],
     "differences": [],
     "changed": [
-      "Nothing widened in what the plugin reaches; updates the README to note that handwriting transcription on books sent by Loam includes up to 700 characters of the adjacent book paragraph, and aligns version numbers across package files."
+      "Nothing widened in what the plugin reaches; simplifies the API keys section in the README and bumps the version number to 1.0.3."
     ],
-    "since": "1.0.1"
+    "since": "1.0.2"
   }
 }
