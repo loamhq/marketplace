@@ -333,11 +333,15 @@
       "kind": [
         "extension"
       ],
-      "version": "1.2.4",
-      "link": "https://github.com/michaelhejazi/loam-read-aloud/tree/v1.2.4",
+      "version": "1.2.5",
+      "link": "https://github.com/michaelhejazi/loam-read-aloud/tree/v1.2.5/read-aloud",
       "cover": "cover.webp",
+      "asset": {
+        "tag": "v1.2.5",
+        "sha256": "d2519db8edcc0bc6a9e6bf0ae48607500c838607205fe79f8f394a4905f44877"
+      },
       "review": {
-        "commit": "cdfd0037f7e790c8a70e257d2c90e5bb59d49207",
+        "commit": "088ba4012200bdb583be586da74224d51d54e027",
         "note": {
           "summary": "Read aloud adds a speaker button to agent replies and markdown notes in Files so you can listen to them or hear a shorter spoken summary. It runs a local plugin server on your Loam that generates and caches speech using Google Gemini or OpenAI when a key is configured, or falls back to your browser's built-in speech synthesis without a key.",
           "touches": [
@@ -359,13 +363,13 @@
             "Generated MP3 files and cached table or diagram descriptions are kept on disk in the plugin's private directory and automatically swept after 48 hours of inactivity."
           ],
           "changed": [
-            "Nothing widened in what the plugin reaches; it now reads each agent's chosen profile voice in the browser rather than having the plugin server query Loam's local broker with a broker token, and updates the bundled voice sample paths."
+            "Nothing widened in what the plugin reaches; this update only adds help notes in Settings and on each agent's profile explaining that you can ask an agent to customize its speaking style."
           ],
-          "since": "1.2.3"
+          "since": "1.2.4"
         },
-        "folder": "",
-        "version": "1.2.4",
-        "reviewed_at": "2026-12-01"
+        "folder": "read-aloud",
+        "version": "1.2.5",
+        "reviewed_at": "2026-12-05"
       }
     },
     {
