@@ -2,9 +2,9 @@
   "plugins": {
     "autumn": {
       "assets": {
-        "776661936": 2
+        "776661936": 3
       },
-      "downloads": 2
+      "downloads": 3
     },
     "boards": {
       "assets": {
@@ -54,6 +54,24 @@
         "776662608": 0
       },
       "downloads": 0
+    },
+    "reading": {
+      "assets": {
+        "834225491": 1,
+        "834396213": 2,
+        "834677653": 1,
+        "834735035": 1
+      },
+      "downloads": 5
+    },
+    "remarkable": {
+      "assets": {
+        "834224501": 1,
+        "834307166": 1,
+        "834488209": 1,
+        "834678091": 1
+      },
+      "downloads": 4
     },
     "syncthing": {
       "assets": {
