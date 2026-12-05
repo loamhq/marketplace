@@ -4,10 +4,9 @@
   "description": "Listen to your books on walks, mark sentences from the lock screen, and keep every mark and spoken note in one vault note per book.",
   "author": "Michael Hejazi",
   "kind": [
-    "app",
-    "extension"
+    "app"
   ],
-  "version": "1.0.1",
-  "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.0.1/reading",
+  "version": "1.0.2",
+  "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.0.2/reading",
   "cover": "cover.webp"
 }
