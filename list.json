@@ -176,20 +176,20 @@
       "kind": [
         "extension"
       ],
-      "version": "1.2.7",
-      "link": "https://github.com/michaelhejazi/loam-dictation/tree/v1.2.7",
+      "version": "1.3.0",
+      "link": "https://github.com/michaelhejazi/loam-dictation/tree/v1.3.0",
       "featured": true,
       "cover": "cover.webp",
       "review": {
-        "commit": "67723c06622a4317d1613bba5fc5af865867904d",
+        "commit": "dd38cc65ec258772ff1a93cb6fd1122b1bbe1457",
         "note": {
-          "summary": "Dictation adds a microphone button to the composer, full-screen editor, and file editor so you can speak into your draft instead of typing. It records your take and sends it through its own plugin server to Google Gemini or OpenAI for transcription and optional cleanup, or falls back to your browser's built-in live speech recognition when no server key is set.",
+          "summary": "Dictation adds a microphone button to the composer, full-screen editor, and file editor so you can speak into your draft instead of typing. It records your take and sends it through its own plugin server to Google Gemini or OpenAI to transcribe in your chosen style, or uses your browser's built-in live speech recognition when no server key is set.",
           "touches": [
             "Your microphone in the browser while you are recording a take",
-            "generativelanguage.googleapis.com from the plugin's server when a Google Gemini key is configured, sending recorded audio, custom vocabulary terms, and the resulting transcript (when Polish is Light or Full)",
-            "api.openai.com from the plugin's server when an OpenAI key is configured and no Google key is present, sending recorded audio, custom vocabulary terms, and the resulting transcript (when Polish is Light or Full)",
+            "generativelanguage.googleapis.com from the plugin's server when a Google Gemini key is configured, sending recorded audio, custom vocabulary terms, your chosen style prompt, and (on verbatim fallback) your browser's language tag",
+            "api.openai.com from the plugin's server when an OpenAI key is configured and no Google key is present, sending recorded audio, custom vocabulary terms, and (for Clean and Rewrite styles) the raw transcript for text cleanup",
             "Your browser's built-in speech recognition service when you choose 'As you speak' mode or when no server API key is configured",
-            "Your current conversation (the agent's name, thread title, and capitalized names from the last 8 messages), your owner and agent names (when creating a terms note), and the file 'Dictation terms.md' in your vault's system folder, read to bias spelling toward names and terms you use",
+            "Your current conversation (the agent's name, thread title, and capitalized words from the last 8 messages), your owner and agent names (when creating a terms note), and the file 'Dictation terms.md' in your vault's system folder, read to bias spelling toward names and terms you use",
             "Runs a local Node server on your Loam host that holds the Google Gemini and OpenAI API keys and reads your dictation terms note"
           ],
           "may_change": [
@@ -201,17 +201,21 @@
           "worth_knowing": [
             "It only inserts words into your draft at the cursor; it never sends a message or saves an existing file on its own.",
             "It checks for a Google Gemini key first, then an OpenAI key, and falls back to browser speech recognition if neither key is provided.",
-            "In 'Record first' mode, capitalized words from the last 8 messages of the open conversation and terms from your 'Dictation terms.md' note are sent to the active speech provider alongside the audio to help it spell names right.",
-            "When Polish is set to Light or Full, a second request is sent to Gemini or OpenAI with `store: false`, and a local check falls back to the unpolished transcript if the model adds unfamiliar proper nouns, changes the word count too much, or replies as a chatbot."
+            "With Google, 'Record first' runs a single Gemini Flash pass with storage disabled and falls back to Gemini verbatim transcription if Flash times out, errors, or replies like a chatbot instead of transcribing.",
+            "With OpenAI, 'As I said it' returns the raw transcript directly, while 'Clean' and 'Rewrite' run a second text cleanup request with storage disabled behind a local check that rejects invented proper nouns, large word-count shifts, or chatbot replies."
+          ],
+          "differences": [
+            "The README says conversation record access reads your agents' and threads' names; the plugin also extracts capitalized words from the last eight messages in the open conversation to include in the vocabulary list sent with a recording."
           ],
           "changed": [
-            "Nothing widened in what the plugin reaches or changed in its behavior; only the version number in PLUGIN.md was bumped from 1.2.6 to 1.2.7."
+            "Nothing widened in what the plugin reaches: it uses the same keys, local server, conversation records, terms note, and network hosts as 1.2.7, while now also sending your browser's language tag with recorded takes for fallback transcription.",
+            "Replaces the two-pass Google smart transcription and Off, Light, and Full polish levels with a single Gemini Flash pass (plus verbatim fallback) and three styles (As I said it, Clean, and Rewrite), automatically migrating saved preferences."
           ],
-          "since": "1.2.6"
+          "since": "1.2.7"
         },
         "folder": "",
-        "version": "1.2.7",
-        "reviewed_at": "2026-11-22"
+        "version": "1.3.0",
+        "reviewed_at": "2026-12-06"
       }
     },
     {
