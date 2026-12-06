@@ -1,22 +1,18 @@
 {
   "id": "read-aloud",
-  "link": "https://github.com/michaelhejazi/loam-read-aloud/tree/v1.2.5/read-aloud",
-  "commit": "088ba4012200bdb583be586da74224d51d54e027",
-  "tag": "v1.2.5",
-  "folder": "read-aloud",
-  "version": "1.2.5",
-  "reviewed_at": "2026-12-05",
+  "link": "https://github.com/michaelhejazi/loam-read-aloud/tree/v1.2.6",
+  "commit": "651bf946d1e211a949dbd270702fb17eee2dd528",
+  "tag": "v1.2.6",
+  "folder": "",
+  "version": "1.2.6",
+  "reviewed_at": "2026-12-06",
   "model": "gemini-4-argon",
   "standards": "dc482f6a9af1",
-  "asset": {
-    "tag": "v1.2.5",
-    "sha256": "d2519db8edcc0bc6a9e6bf0ae48607500c838607205fe79f8f394a4905f44877"
-  },
   "note": {
     "summary": "Read aloud adds a speaker button to agent replies and markdown notes in Files so you can listen to them or hear a shorter spoken summary. It runs a local plugin server on your Loam that generates and caches speech using Google Gemini or OpenAI when a key is configured, or falls back to your browser's built-in speech synthesis without a key.",
     "touches": [
-      "generativelanguage.googleapis.com — sends the text of a reply or markdown note (and table or diagram blocks when descriptions are enabled) from your server when you ask to prepare or play audio, using your Google Gemini API key",
-      "api.openai.com — sends the text of a reply or markdown note (and table or diagram blocks when descriptions are enabled) over HTTPS and WebSockets from your server when an OpenAI API key is configured and no Google key is present",
+      "generativelanguage.googleapis.com — sends the text of a reply or markdown note (and table, diagram, or visual blocks when descriptions are enabled) from your server when you ask to prepare or play audio, using your Google Gemini API key",
+      "api.openai.com — sends the text of a reply or markdown note (and table, diagram, or visual blocks when descriptions are enabled) over HTTPS and WebSockets from your server when an OpenAI API key is configured and no Google key is present",
       "Browser speech services (browser-managed) — passes reply or note text to your browser's SpeechSynthesis engine when neither a Google nor an OpenAI key is configured, which may use a remote speech service managed by your browser or operating system",
       "Your conversations — reads agent reply text, thread titles, and agent names to prepare speech and summaries",
       "Your Files notes — reads the markdown note currently open in Files when you ask to read it aloud",
@@ -25,7 +21,7 @@
     "may_change": [
       "Adds a speaker button and player under agent replies, a Read aloud action and duration sheet in Files, and a docked player bar across screens while audio is active",
       "Adds a voice picker with bundled audio samples to each agent's profile, reading preferences in Settings, and a guided sheet that can verify and save a Google Gemini API key to your Loam Connections",
-      "Saves your reading preferences (word thresholds, playback rate, Files voice, and whether tables and diagrams are described) in browser storage on each device, and each agent's voice in its profile or plugin settings"
+      "Saves your reading preferences (playback rate, Files voice, and whether tables and diagrams are described) in browser storage on each device, and each agent's voice in its profile or plugin settings"
     ],
     "worth_knowing": [
       "Uses a Google Gemini key first, then an OpenAI key, and falls back to your browser's built-in voice if no key is set; spoken summaries (Brief), table/diagram descriptions, and seeking are only available with a server key and ffmpeg (with libmp3lame) installed on the server.",
@@ -34,8 +30,8 @@
     ],
     "differences": [],
     "changed": [
-      "Nothing widened in what the plugin reaches; this update only adds help notes in Settings and on each agent's profile explaining that you can ask an agent to customize its speaking style."
+      "Nothing widened in what the plugin reaches; Listen is now offered on any reply with speakable words (or a describable table, diagram, or visual block) regardless of length, card blocks and image embeds are skipped when reading aloud, and duration checks allow more tolerance on very short phrases."
     ],
-    "since": "1.2.4"
+    "since": "1.2.5"
   }
 }
