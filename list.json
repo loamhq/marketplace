@@ -95,15 +95,15 @@
       "kind": [
         "app"
       ],
-      "version": "1.0.3",
-      "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.0.3/reading",
+      "version": "1.0.4",
+      "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.0.4",
       "cover": "cover.webp",
       "asset": {
-        "tag": "v1.0.3",
-        "sha256": "6dbb3cf4cd6ed21d1b9e98db55ae851b6693905b04c971efbf7f3401f6c3d2a1"
+        "tag": "v1.0.4",
+        "sha256": "0abd21bef86748c9e9096f3c257af97695a83ec82e0d9f6dabead2bb239f8f7e"
       },
       "review": {
-        "commit": "e3706d0cb6c4fe6915d92b1fb2edbf19d15e363b",
+        "commit": "6b5e346341a16c6580f32f93d13f856b44a43cd4",
         "note": {
           "summary": "Commonplace is a book reader and walking audio player for EPUB and PDF files in your vault. It generates paragraph narration on demand using your Google Gemini or OpenAI key, lets you mark sentences and record spoken or typed notes while listening, and keeps each book's highlights and notes in a single Markdown file beside the book.",
           "touches": [
@@ -123,13 +123,13 @@
             "If neither the Dictation plugin nor an API key is available when you use the microphone button, it falls back to your browser's built-in speech recognition service."
           ],
           "changed": [
-            "Nothing widened in what the plugin reaches; adds manifest screenshots, updates the README gallery, and prevents cover fallback flicker when re-rendering loaded book covers."
+            "Nothing widened in what the plugin reaches; bumps version metadata to 1.0.4 and adds an empty .loam-links.json file."
           ],
-          "since": "1.0.2"
+          "since": "1.0.3"
         },
-        "folder": "reading",
-        "version": "1.0.3",
-        "reviewed_at": "2026-12-05"
+        "folder": "",
+        "version": "1.0.4",
+        "reviewed_at": "2026-12-07"
       }
     },
     {
