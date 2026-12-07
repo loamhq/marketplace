@@ -1,16 +1,16 @@
 {
   "id": "garden",
-  "link": "https://github.com/loamhq/garden/tree/v0.1.1/garden",
-  "commit": "f157bba6cf8a7d353dc1713b1786d1f4fddc195b",
-  "tag": "v0.1.1",
-  "folder": "garden",
-  "version": "0.1.1",
-  "reviewed_at": "2026-11-21",
+  "link": "https://github.com/loamhq/garden/tree/v0.1.2",
+  "commit": "0ae34366d726819a9663429d020ad79625d42500",
+  "tag": "v0.1.2",
+  "folder": "",
+  "version": "0.1.2",
+  "reviewed_at": "2026-12-07",
   "model": "gemini-4-argon",
-  "standards": "ba144bb4b4a1",
+  "standards": "dc482f6a9af1",
   "asset": {
-    "tag": "v0.1.1",
-    "sha256": "50b9c6e549c713cf95beba7ca7b6881f10062caad7fdbe37f187d3eda8a8189f"
+    "tag": "v0.1.2",
+    "sha256": "8f3cac8d47d41bb2f69774bc40017ed670f25e410937d834d8f4e8c2544aaf32"
   },
   "note": {
     "summary": "Garden turns activity in your Loam into a miniature 3D island you can spin, zoom and tap to explore. It reads activity counts and names through Loam's facts reader, keeps growth history in its own private folder on your server, and lets your agents leave one suggested idea per plant kind.",
@@ -22,14 +22,17 @@
     "may_change": [
       "Adds the Garden app and an island icon in Apps.",
       "During your first two weeks, shows a compact update bar in Chats when your garden grows or an agent leaves an idea (you can hide it for the day or turn it off in settings).",
-      "Gives persona agents a prompt and a tool (`garden_idea`) to post, replace or withdraw one suggestion per plant kind; tapping a suggestion opens an editable chat draft without sending it.",
+      "Gives persona agents a prompt and a tool to post, replace or withdraw one suggestion per plant kind; tapping a suggestion opens an editable chat draft without sending it.",
       "Saves a compact summary of counts in its plugin settings so the Chats bar can appear quickly on load."
     ],
     "worth_knowing": [
       "Its copy of three.js (r160) is included as readable source modules and served locally with a strict Content-Security-Policy; it loads nothing from external CDNs.",
-      "If WebGL is unavailable in your browser, it falls back to opening the 'What grows here' field guide so you can still browse your counts and agent ideas."
+      "If WebGL is unavailable in your browser, it falls back to opening the What grows here field guide so you can still browse your counts and agent ideas."
     ],
-    "changed": [],
-    "since": ""
+    "differences": [],
+    "changed": [
+      "Nothing widened in what the plugin reaches; this release only adds an empty .loam-links.json file and bumps the version."
+    ],
+    "since": "0.1.1"
   }
 }
