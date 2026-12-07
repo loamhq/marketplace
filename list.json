@@ -16,10 +16,10 @@
       "cover_dark": "cover-large-dark.webp",
       "asset": {
         "tag": "v1.0.3",
-        "sha256": "ad12d078ebe6ebc9d4637ee8d5b08813805abd77418397ca26220be773bb5a53"
+        "sha256": "124498b0f7d0775b699e20327c52a421e5002aa8d19a43be98ea046b4fbaf2d2"
       },
       "review": {
-        "commit": "d622f77e57294791b5510922fae0931d73bb8cfe",
+        "commit": "a97674f50a3c6aeae25314bba83619791ec2913d",
         "note": {
           "summary": "Autumn is a visual theme that dresses Loam in warm paper, copper, and maple tones for light and dark modes, with headings set in Young Serif. It contains only CSS stylesheets, local font files, and preview images, and runs no code.",
           "touches": [
@@ -50,10 +50,10 @@
       "cover": "cover.webp",
       "asset": {
         "tag": "v0.3.2",
-        "sha256": "7adbaadf2b762c0df0c61a23654e27ad1a40aa4ec62bedb70697e710ed1ef4f3"
+        "sha256": "8ebdf9daaec2a202e5348fc7f0bea0bef1db7cb14919abec10bf481efd2b505f"
       },
       "review": {
-        "commit": "caa50ee318c655b70e5129483094f36f5b5737f9",
+        "commit": "9fcd9294ee99be196e26b069ced56d43109dc932",
         "note": {
           "summary": "Boards lets you keep shared notes and checklists beside each conversation, on one shared Chat board for quick thoughts across Chats, or both — viewed as draggable cards or edited as Markdown in your vault. It runs locally in your browser and uses a scheduled Python script on your server to clean up expired items.",
           "touches": [
@@ -100,10 +100,10 @@
       "cover": "cover.webp",
       "asset": {
         "tag": "v1.0.4",
-        "sha256": "0abd21bef86748c9e9096f3c257af97695a83ec82e0d9f6dabead2bb239f8f7e"
+        "sha256": "6d3bffc68e63dddc8a49e6e5d60a5a87cb2cdd221ebfe830b1069edc1f6c05c0"
       },
       "review": {
-        "commit": "6b5e346341a16c6580f32f93d13f856b44a43cd4",
+        "commit": "75c58ac5086f3d285ecc5d5c11bdb587024e80b4",
         "note": {
           "summary": "Commonplace is a book reader and walking audio player for EPUB and PDF files in your vault. It generates paragraph narration on demand using your Google Gemini or OpenAI key, lets you mark sentences and record spoken or typed notes while listening, and keeps each book's highlights and notes in a single Markdown file beside the book.",
           "touches": [
@@ -145,10 +145,10 @@
       "cover": "cover-large.webp",
       "asset": {
         "tag": "v1.0.3",
-        "sha256": "3657001e646ef4dc598c830e1077ec9542982b5dfef35ba3d46c2eb635992e92"
+        "sha256": "b98dcc69d336453b8fd760fba2f70dfb79df4fb1a145116f9b6eaa420340d906"
       },
       "review": {
-        "commit": "6f8464b77e15d88c808f3c116d3a59899df494c0",
+        "commit": "907e511076f78831e7b18d07fb0ad2770156c47a",
         "note": {
           "summary": "Deep Forest is a visual theme that dresses Loam in mossy greens and soft canopy colours for both light and dark modes, pairing them with the Fraunces display font for headings. It contains only CSS stylesheets, local font files, and preview images, and runs no code.",
           "touches": [
@@ -181,7 +181,7 @@
       "featured": true,
       "cover": "cover.webp",
       "review": {
-        "commit": "6dba50b9da56667fdbbf8e47778e4a4c39bbf848",
+        "commit": "4e92e8659bc183c495d68a1663c2cea9572a3e27",
         "note": {
           "summary": "Dictation adds a microphone button to the composer, full-screen editor, and file editor so you can speak into your draft instead of typing. It records your take and sends it through its own plugin server to Google Gemini or OpenAI to transcribe in your chosen style, or uses your browser's built-in live speech recognition when no server key is set.",
           "touches": [
@@ -227,10 +227,10 @@
       "cover": "cover-large.webp",
       "asset": {
         "tag": "v1.0.4",
-        "sha256": "999621c34da6f013fcc7050189435315d47642b09c8a9e68ec9723ce761970dc"
+        "sha256": "03c7348d9b7d0aad19bbd55068ae77c220ef71443978cce7cec66015061a38e1"
       },
       "review": {
-        "commit": "7ef55095801af3c4c41318768dae85fd65aa19e1",
+        "commit": "f3e72a9c66215da2d5c84c76a2f6944055b45758",
         "note": {
           "summary": "Foundry is a visual theme for Loam that styles light and dark modes with steel, plaster, and cast-iron colours, sharper corners, and the Big Shoulders Display heading font. It contains only CSS, local font files, and preview images, and runs no code.",
           "touches": [
@@ -262,10 +262,10 @@
       "readme": "README.md",
       "asset": {
         "tag": "v0.1.2",
-        "sha256": "8f3cac8d47d41bb2f69774bc40017ed670f25e410937d834d8f4e8c2544aaf32"
+        "sha256": "8b83f1d2d58b13f6ff768ae261ccfa22d6252933501d83ed2b5f456a40af9e3f"
       },
       "review": {
-        "commit": "0ae34366d726819a9663429d020ad79625d42500",
+        "commit": "0c50faeaf4cad11a42b52acea974be6f71d7b914",
         "note": {
           "summary": "Garden turns activity in your Loam into a miniature 3D island you can spin, zoom and tap to explore. It reads activity counts and names through Loam's facts reader, keeps growth history in its own private folder on your server, and lets your agents leave one suggested idea per plant kind.",
           "touches": [
@@ -306,10 +306,10 @@
       "cover": "cover-large.webp",
       "asset": {
         "tag": "v1.0.3",
-        "sha256": "fef031306849e6574ba3e6ab3912aaeb190a52cb230ca3d97f8606454da8e0b4"
+        "sha256": "3972a14d75a3ed439366c7da195ed34f8d664f25d4fbca28162e7b6ac260fc65"
       },
       "review": {
-        "commit": "652e3d7bc7fe2e6c16c19b05b0fa86f85967162e",
+        "commit": "54e546260948014b201e6386aff31b9d3898c0a8",
         "note": {
           "summary": "Mist Trail is a visual theme for Loam inspired by forest shade, morning fog, and cedar bark, with palettes for both light and dark modes. It includes only CSS token definitions, bundled font files, and preview images, and runs no code.",
           "touches": [
@@ -341,7 +341,7 @@
       "link": "https://github.com/michaelhejazi/loam-read-aloud/tree/v1.2.6",
       "cover": "cover.webp",
       "review": {
-        "commit": "651bf946d1e211a949dbd270702fb17eee2dd528",
+        "commit": "51fb91d4068d0d5a92488e360cef4bddbad580dc",
         "note": {
           "summary": "Read aloud adds a speaker button to agent replies and markdown notes in Files so you can listen to them or hear a shorter spoken summary. It runs a local plugin server on your Loam that generates and caches speech using Google Gemini or OpenAI when a key is configured, or falls back to your browser's built-in speech synthesis without a key.",
           "touches": [
@@ -385,10 +385,10 @@
       "cover": "cover.webp",
       "asset": {
         "tag": "v1.0.4",
-        "sha256": "73aaf1f54e2992ea2e2010c8ebca13fae5f222bf8c182b9bd1f3020f03a76864"
+        "sha256": "c49ca7f122981c42c3dda56f4f32cd3656b21591ff5be49ec187a34782ccf2ca"
       },
       "review": {
-        "commit": "d82c17ca170dcc7d75415decf36f9a462ffcf5b3",
+        "commit": "83b3756c3823f89622c72198cc4ff6dbe9fa7eb8",
         "note": {
           "summary": "Connects your reMarkable tablet to Loam to sync highlights, typed text, and handwritten notes into your vault, typeset and upload EPUBs or PDFs, and let agents browse, read, export, and organize files on the tablet. It runs a local sync server, a 3-minute background check, agent tools, and a loopback service for other plugins.",
           "touches": [
@@ -432,10 +432,10 @@
       "cover": "cover-large.webp",
       "asset": {
         "tag": "v1.0.4",
-        "sha256": "bc9050ae9cd61427fac7f0b80c596d54e897718ab1272471f7589a2b1e41228c"
+        "sha256": "a721386d6899ecb55c92abb1c4cad3e762b9bb0f09de2c44ae39ed870515104c"
       },
       "review": {
-        "commit": "42b53d73dffe5d199c3570aea10fb4af67b810fe",
+        "commit": "1c00c68c2e7944c8a78654cec21deaf0135fb31f",
         "note": {
           "summary": "Yosemite is a light and dark colour theme inspired by granite walls, meadow grasses and national park signage, with headings set in Zilla Slab. It contains only CSS, local font files and preview images, and runs no code.",
           "touches": [

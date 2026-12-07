@@ -1,7 +1,7 @@
 {
   "id": "garden",
   "link": "https://github.com/loamhq/garden/tree/v0.1.2",
-  "commit": "0ae34366d726819a9663429d020ad79625d42500",
+  "commit": "0c50faeaf4cad11a42b52acea974be6f71d7b914",
   "tag": "v0.1.2",
   "folder": "",
   "version": "0.1.2",
@@ -10,7 +10,7 @@
   "standards": "dc482f6a9af1",
   "asset": {
     "tag": "v0.1.2",
-    "sha256": "8f3cac8d47d41bb2f69774bc40017ed670f25e410937d834d8f4e8c2544aaf32"
+    "sha256": "8b83f1d2d58b13f6ff768ae261ccfa22d6252933501d83ed2b5f456a40af9e3f"
   },
   "note": {
     "summary": "Garden turns activity in your Loam into a miniature 3D island you can spin, zoom and tap to explore. It reads activity counts and names through Loam's facts reader, keeps growth history in its own private folder on your server, and lets your agents leave one suggested idea per plant kind.",

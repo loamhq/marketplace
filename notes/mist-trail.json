@@ -1,7 +1,7 @@
 {
   "id": "mist-trail",
   "link": "https://github.com/michaelhejazi/loam-mist-trail/tree/v1.0.3",
-  "commit": "652e3d7bc7fe2e6c16c19b05b0fa86f85967162e",
+  "commit": "54e546260948014b201e6386aff31b9d3898c0a8",
   "tag": "v1.0.3",
   "folder": "",
   "version": "1.0.3",
@@ -26,6 +26,6 @@
   },
   "asset": {
     "tag": "v1.0.3",
-    "sha256": "fef031306849e6574ba3e6ab3912aaeb190a52cb230ca3d97f8606454da8e0b4"
+    "sha256": "3972a14d75a3ed439366c7da195ed34f8d664f25d4fbca28162e7b6ac260fc65"
   }
 }

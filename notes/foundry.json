@@ -1,7 +1,7 @@
 {
   "id": "foundry",
   "link": "https://github.com/michaelhejazi/loam-foundry/tree/v1.0.4",
-  "commit": "7ef55095801af3c4c41318768dae85fd65aa19e1",
+  "commit": "f3e72a9c66215da2d5c84c76a2f6944055b45758",
   "tag": "v1.0.4",
   "folder": "",
   "version": "1.0.4",
@@ -24,6 +24,6 @@
   },
   "asset": {
     "tag": "v1.0.4",
-    "sha256": "999621c34da6f013fcc7050189435315d47642b09c8a9e68ec9723ce761970dc"
+    "sha256": "03c7348d9b7d0aad19bbd55068ae77c220ef71443978cce7cec66015061a38e1"
   }
 }

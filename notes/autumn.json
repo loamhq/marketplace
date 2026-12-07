@@ -1,7 +1,7 @@
 {
   "id": "autumn",
   "link": "https://github.com/michaelhejazi/loam-autumn/tree/v1.0.3",
-  "commit": "d622f77e57294791b5510922fae0931d73bb8cfe",
+  "commit": "a97674f50a3c6aeae25314bba83619791ec2913d",
   "tag": "v1.0.3",
   "folder": "",
   "version": "1.0.3",
@@ -24,6 +24,6 @@
   },
   "asset": {
     "tag": "v1.0.3",
-    "sha256": "ad12d078ebe6ebc9d4637ee8d5b08813805abd77418397ca26220be773bb5a53"
+    "sha256": "124498b0f7d0775b699e20327c52a421e5002aa8d19a43be98ea046b4fbaf2d2"
   }
 }

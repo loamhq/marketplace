@@ -1,7 +1,7 @@
 {
   "id": "deep-forest",
   "link": "https://github.com/michaelhejazi/loam-deep-forest/tree/v1.0.3",
-  "commit": "6f8464b77e15d88c808f3c116d3a59899df494c0",
+  "commit": "907e511076f78831e7b18d07fb0ad2770156c47a",
   "tag": "v1.0.3",
   "folder": "",
   "version": "1.0.3",
@@ -26,6 +26,6 @@
   },
   "asset": {
     "tag": "v1.0.3",
-    "sha256": "3657001e646ef4dc598c830e1077ec9542982b5dfef35ba3d46c2eb635992e92"
+    "sha256": "b98dcc69d336453b8fd760fba2f70dfb79df4fb1a145116f9b6eaa420340d906"
   }
 }

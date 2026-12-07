@@ -1,7 +1,7 @@
 {
   "id": "boards",
   "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.2",
-  "commit": "caa50ee318c655b70e5129483094f36f5b5737f9",
+  "commit": "9fcd9294ee99be196e26b069ced56d43109dc932",
   "tag": "v0.3.2",
   "folder": "",
   "version": "0.3.2",
@@ -10,7 +10,7 @@
   "standards": "dc482f6a9af1",
   "asset": {
     "tag": "v0.3.2",
-    "sha256": "7adbaadf2b762c0df0c61a23654e27ad1a40aa4ec62bedb70697e710ed1ef4f3"
+    "sha256": "8ebdf9daaec2a202e5348fc7f0bea0bef1db7cb14919abec10bf481efd2b505f"
   },
   "note": {
     "summary": "Boards lets you keep shared notes and checklists beside each conversation, on one shared Chat board for quick thoughts across Chats, or both — viewed as draggable cards or edited as Markdown in your vault. It runs locally in your browser and uses a scheduled Python script on your server to clean up expired items.",

@@ -1,7 +1,7 @@
 {
   "id": "reading",
   "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.0.4",
-  "commit": "6b5e346341a16c6580f32f93d13f856b44a43cd4",
+  "commit": "75c58ac5086f3d285ecc5d5c11bdb587024e80b4",
   "tag": "v1.0.4",
   "folder": "",
   "version": "1.0.4",
@@ -10,7 +10,7 @@
   "standards": "dc482f6a9af1",
   "asset": {
     "tag": "v1.0.4",
-    "sha256": "0abd21bef86748c9e9096f3c257af97695a83ec82e0d9f6dabead2bb239f8f7e"
+    "sha256": "6d3bffc68e63dddc8a49e6e5d60a5a87cb2cdd221ebfe830b1069edc1f6c05c0"
   },
   "note": {
     "summary": "Commonplace is a book reader and walking audio player for EPUB and PDF files in your vault. It generates paragraph narration on demand using your Google Gemini or OpenAI key, lets you mark sentences and record spoken or typed notes while listening, and keeps each book's highlights and notes in a single Markdown file beside the book.",

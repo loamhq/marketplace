@@ -1,7 +1,7 @@
 {
   "id": "yosemite",
   "link": "https://github.com/michaelhejazi/loam-yosemite/tree/v1.0.4",
-  "commit": "42b53d73dffe5d199c3570aea10fb4af67b810fe",
+  "commit": "1c00c68c2e7944c8a78654cec21deaf0135fb31f",
   "tag": "v1.0.4",
   "folder": "",
   "version": "1.0.4",
@@ -27,6 +27,6 @@
   },
   "asset": {
     "tag": "v1.0.4",
-    "sha256": "bc9050ae9cd61427fac7f0b80c596d54e897718ab1272471f7589a2b1e41228c"
+    "sha256": "a721386d6899ecb55c92abb1c4cad3e762b9bb0f09de2c44ae39ed870515104c"
   }
 }
