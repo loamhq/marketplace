@@ -1,44 +1,44 @@
 {
   "id": "boards",
-  "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.1/boards",
-  "commit": "5fc6497850fd6e3cc05e6dd2c8669032bc0424a4",
-  "tag": "v0.3.1",
-  "folder": "boards",
-  "version": "0.3.1",
-  "reviewed_at": "2026-11-30",
+  "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.2",
+  "commit": "caa50ee318c655b70e5129483094f36f5b5737f9",
+  "tag": "v0.3.2",
+  "folder": "",
+  "version": "0.3.2",
+  "reviewed_at": "2026-12-07",
   "model": "gemini-4-argon",
-  "standards": "bbbb2e58a8bd",
+  "standards": "dc482f6a9af1",
   "asset": {
-    "tag": "v0.3.1",
-    "sha256": "3454e86c02af047ce08d79678c4a710587a0ebce9e494c63cada2394972b87cd"
+    "tag": "v0.3.2",
+    "sha256": "7adbaadf2b762c0df0c61a23654e27ad1a40aa4ec62bedb70697e710ed1ef4f3"
   },
   "note": {
     "summary": "Boards lets you keep shared notes and checklists beside each conversation, on one shared Chat board for quick thoughts across Chats, or both — viewed as draggable cards or edited as Markdown in your vault. It runs locally in your browser and uses a scheduled Python script on your server to clean up expired items.",
     "touches": [
-      "Your conversations and their associated board Markdown files in the vault (reads and writes via `/threads/<id>/files/boards` and `loam_thread_files`)",
-      "Your vault folder `Boards/` and the shared `Boards/Chat board.md` file (creates, reads, and writes via Loam's Files API and `loam_file_revision`)",
-      "Your owner profile name (`/owner`) to attribute notes you add, and this plugin's own settings (`/plugins/boards/settings`)",
-      "Your server, running `expiry.py` hourly and daily on a schedule, and reading `keep-dated-lines.json` from the plugin's data folder if present",
-      "Your agents' persona prompt, adding instructions for thread boards, the shared Chat board, or both depending on which switches are enabled"
+      "Your conversations and their associated board Markdown files in the vault, reading and writing them when you view or edit a thread board or when the expiry schedule runs",
+      "Your vault folder Boards and the shared Chat board.md file inside it, creating, reading, and writing them through Loam's Files API and on the server during scheduled expiry sweeps",
+      "Your owner profile name to attribute notes you add, and this plugin's own settings",
+      "Your server, running expiry.py on an hourly and daily schedule and reading keep-dated-lines.json from the plugin data folder if present",
+      "Your agents' persona prompts, adding instructions for thread boards, the shared Chat board, or both depending on which switches are enabled"
     ],
     "may_change": [
-      "Adds a Chat board button to the desktop side rail and phone top bar (in the threads list and conversation headers) that opens a modal overlay, plus a Board (or Thread board) button and slide-over panel in conversation headers",
-      "Can open a new conversation composer draft pre-filled with a quoted card (`chat.draft`) when you choose Start a thread from a card's menu",
+      "Adds a Chat board button to the desktop side rail and phone top bar that opens a modal overlay, plus a Board (or Thread board) button and slide-over panel in conversation headers",
+      "Can open a new conversation composer draft pre-filled with a quoted card when you choose Start a thread from a card's menu",
       "Adds Thread boards and Chat board switches under Settings → Plugins → Boards",
       "Projects board Markdown files in the Files viewer so inline HTML metadata comments and YAML frontmatter are hidden while editing",
-      "Creates and updates `Boards/Chat board.md` and a board Markdown file for each conversation (when Thread boards are enabled), and automatically deletes lines whose `until YYYY-MM-DD` expiry date has passed (plus dated lines older than 14 days on the General board)",
-      "Stores unsaved board drafts temporarily in browser `sessionStorage`"
+      "Creates and updates Boards/Chat board.md and a board Markdown file for each conversation when enabled, and automatically removes lines whose explicit expiry date has passed (plus dated lines older than 14 days on the General board)",
+      "Stores unsaved board drafts temporarily in browser session storage"
     ],
     "worth_knowing": [
-      "Requires Loam 0.2.35 or later for optional-agent `chat.draft`, `rail.action`, `thread.list.action`, settings switches, and conditional `agent.prompt`.",
-      "While a thread board is mounted or the Chat board is open in an active tab, the browser polls the server every 2.5 seconds to check for updates from agents or other tabs.",
-      "On the General board, any line starting with a `YYYY-MM-DD` date that does not have an explicit `until` date is automatically deleted after 14 days by the daily schedule, unless its SHA-256 digest is listed in `keep-dated-lines.json` in the plugin data folder."
+      "Requires Loam 0.2.35 or later.",
+      "While a thread board is mounted or the Chat board is open in an active tab, the browser checks the server every 2.5 seconds for updates from agents or other tabs.",
+      "On the General board, any line starting with a YYYY-MM-DD date that does not have an explicit expiry date is automatically removed after 14 days by the daily schedule, unless its SHA-256 digest is listed in keep-dated-lines.json in the plugin data folder."
     ],
     "differences": [],
     "changed": [
-      "Nothing widened in what the plugin reaches since 0.3.0.",
-      "Makes the per-conversation board file contribution conditional on the Thread boards setting switch, so turning Thread boards off stops injecting per-thread board paths into conversation prompts and releases the rename/move/delete protection on existing thread board files while leaving the files on disk untouched."
+      "Nothing widened in what the plugin reaches since 0.3.1.",
+      "Adds the repository license file (GNU AGPLv3) and automated unit tests for card parsing, Chat board controls, document projection, and scheduled expiry."
     ],
-    "since": "0.3.0"
+    "since": "0.3.1"
   }
 }
