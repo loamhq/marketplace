@@ -127,7 +127,7 @@ def check(path: Path) -> tuple[dict | None, list[str]]:
     link = entry.get("link")
     m = LINK.match(link) if isinstance(link, str) else None
     if not m:
-        errors.append(f"{name}: `link` is https://github.com/<owner>/<repo>/tree/<tag or commit>/<folder>")
+        errors.append(f"{name}: `link` is https://github.com/<owner>/<repo>/tree/<tag or commit>")
     elif m.group(1) in BRANCHES:
         errors.append(f"{name}: `link` names the branch {m.group(1)!r}; a listing is at a tag or a commit")
     if "version" in entry and not (isinstance(entry["version"], str) and VERSION.match(entry["version"])):

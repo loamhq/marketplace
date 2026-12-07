@@ -99,8 +99,7 @@ jobs:
           PIN_VERSION: ${{ needs.check.outputs.version }}
           PIN_COMMIT: ${{ needs.check.outputs.commit }}
         run: |
-          git config user.name "loam-marketplace"
-          git config user.email "marketplace@users.noreply.github.com"
+          python3 -c 'import subprocess, sys; sys.path.insert(0, "review"); import prepare; n, e = prepare.commit_identity(); subprocess.run(["git", "config", "user.name", n], check=True); subprocess.run(["git", "config", "user.email", e], check=True)'
           for attempt in 1 2 3 4; do
             git fetch -q origin main
             git reset -q --hard origin/main

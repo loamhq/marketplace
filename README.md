@@ -9,7 +9,9 @@ it only on its owner's yes.
 
 **Who makes what.** Everything listed here lives in its maker's own
 repository and is listed in their name, Loam's own makers included: one
-repository per plugin, versioned by its own tags. What Loam itself ships is
+repository per plugin, with `PLUGIN.md` and `README.md` at the repository root
+and versioned by plain `v<version>` tags (multi-plugin repositories are not
+supported). What Loam itself ships is
 not listed here. It is built in, comes with each Loam release, and is turned
 on or off in Settings › Plugins (Images, Daily notes, Comments and the
 reviewer among them). Something new starts here, in its maker's name; a
@@ -61,7 +63,7 @@ By hand: add one file, `listings/<id>.json`, named by the plugin's id:
   "author": "A friend",
   "kind": ["extension"],
   "version": "1.0.0",
-  "link": "https://github.com/friend/loam-pet/tree/v1.0.0/pet"
+  "link": "https://github.com/friend/loam-pet/tree/v1.0.0"
 }
 ```
 
@@ -81,7 +83,7 @@ With a cover and the maker's own links:
   },
   "kind": ["extension"],
   "version": "1.0.0",
-  "link": "https://github.com/friend/loam-pet/tree/v1.0.0/pet",
+  "link": "https://github.com/friend/loam-pet/tree/v1.0.0",
   "cover": "cover.webp"
 }
 ```
@@ -94,7 +96,7 @@ With a cover and the maker's own links:
 | `description` | one sentence, at most 200 characters |
 | `kind` | one or more of `theme`, `extension`, `app`, `agent`, `skill` |
 | `version` | optional: the version at the link |
-| `link` | the plugin's folder at a tag or a full commit: `https://github.com/<owner>/<repo>/tree/<tag>/<folder>`, or `…/tree/<tag>` when the plugin is the whole repository |
+| `link` | the plugin's repository at a tag or a full commit: `https://github.com/<owner>/<repo>/tree/v<version>` (one plugin per repository, at its root) |
 | `homepage` | optional: an https link about it |
 | `featured` | optional: `true` makes it the Market's lead story (set by a maintainer) |
 | `cover` | optional: the listing's picture, on its page and its cards: a file in the plugin's folder at the link (`.webp`, `.avif`, `.jpg` or `.png`), or an https link to one. Make it wide (at least 1500 pixels across, 3:2); Loam fetches it and the page never asks another host. Without one, Loam uses the plugin's own `image` (a theme's cover), else draws a theme in its own colours or shows the plugin's icon |
@@ -126,7 +128,7 @@ the reviewed Git commit supplies the install. Browsing and checking for
 updates leave the count alone. Older clients and Git fallbacks add nothing.
 
 `loam market share` attaches `loam-<id>.tar` to the version's release.
-To list by hand, check out the tag, change into the plugin folder, run
+To list by hand, check out the tag at the repository root, run
 `git archive --format=tar -o /path/to/loam-<id>.tar HEAD` with your
 plugin ID and an output path outside the checkout, and attach that file to
 the GitHub release before submitting the listing. GitHub supplies the count.

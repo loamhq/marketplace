@@ -373,5 +373,41 @@ with tempfile.TemporaryDirectory() as tmp:
     (root / "listings" / "old.json").write_text(json.dumps({**listing, "link": link.replace("v1.0.0", "v1.1.0")}))
     check("a new link for it waits for its review", build.build(root)[0]["plugins"], [])
 
+# -- commit_identity resolves from GitHub API without literal noreply addresses --
+import os
+import urllib.error
+from unittest.mock import patch
+
+with patch.object(prepare, "api", return_value={"id": 1815, "login": "ada", "name": "Ada Lovelace"}):
+    check("commit_identity uses /user for user tokens",
+          prepare.commit_identity(), ("Ada Lovelace", "1815+ada@users.noreply.github.com"))
+
+def _actions_api(path):
+    if path == "/user":
+        raise urllib.error.HTTPError(path, 403, "Forbidden", {}, None)
+    if path == "/users/github-actions%5Bbot%5D":
+        return {"id": 41898282, "login": "github-actions[bot]", "name": None}
+    raise AssertionError(f"unexpected path {path}")
+
+with patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}), patch.object(prepare, "api", side_effect=_actions_api):
+    check("commit_identity resolves github-actions[bot] on 403 inside GitHub Actions",
+          prepare.commit_identity(),
+          ("github-actions[bot]", "41898282+github-actions[bot]@users.noreply.github.com"))
+
+for label, fn in (
+    ("refuses 403 outside GitHub Actions", lambda: patch.dict(os.environ, {"GITHUB_ACTIONS": ""})),
+    ("refuses missing id", lambda: patch.object(prepare, "api", return_value={"login": "ada"})),
+):
+    try:
+        if "403" in label:
+            with fn(), patch.object(prepare, "api", side_effect=_actions_api):
+                prepare.commit_identity()
+        else:
+            with fn():
+                prepare.commit_identity()
+        check(f"commit_identity {label}", False, True)
+    except (urllib.error.HTTPError, RuntimeError):
+        check(f"commit_identity {label}", True, True)
+
 print(f"\n{'FAILED' if FAILS else 'OK'}: {FAILS} failure(s)")
 sys.exit(1 if FAILS else 0)

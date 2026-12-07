@@ -85,6 +85,27 @@ def api_status(path: str) -> int:
         return exc.code
 
 
+def commit_identity() -> tuple[str, str]:
+    """Resolve ``(name, email)`` from GitHub for the active token: ``/user``
+    for a user token, or ``github-actions[bot]`` when running under GitHub
+    Actions' own ``GITHUB_TOKEN``. Never falls back to a literal address."""
+    try:
+        user = api("/user")
+    except urllib.error.HTTPError as exc:
+        if exc.code == 403 and os.environ.get("GITHUB_ACTIONS") == "true":
+            user = api("/users/github-actions%5Bbot%5D")
+        else:
+            raise
+    if not isinstance(user, dict):
+        raise RuntimeError("GitHub did not return an account for commit identity")
+    raw_login, uid = user.get("login"), user.get("id")
+    login = raw_login.strip() if isinstance(raw_login, str) else ""
+    if not login or not isinstance(uid, int) or isinstance(uid, bool) or uid <= 0:
+        raise RuntimeError("GitHub account response lacked id or login for commit identity")
+    name = (user.get("name") or "").strip() or login
+    return name, f"{uid}+{login}@users.noreply.github.com"
+
+
 def pages(path: str, limit: int = 10) -> list:
     out = []
     for n in range(1, limit + 1):
@@ -131,7 +152,7 @@ def check_listing(text: str, pid: str) -> dict:
 def parse_link(link: str) -> dict:
     m = LINK.match(link)
     if not m:
-        raise Refuse("`link` is https://github.com/<owner>/<repo>/tree/<tag or commit>/<folder>.")
+        raise Refuse("`link` is https://github.com/<owner>/<repo>/tree/<tag or commit>.")
     owner, repo, ref, path = m.groups()
     return {"owner": owner, "repo": repo, "ref": ref, "path": path.strip("/")}
 

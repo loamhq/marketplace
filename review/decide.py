@@ -143,8 +143,9 @@ def git(*args: str) -> subprocess.CompletedProcess:
 
 def publish(pid: str, record: dict | None, message: str) -> None:
     """The note (or its removal) and list.json, on the default branch."""
-    git("config", "user.name", "loam-marketplace")
-    git("config", "user.email", "marketplace@users.noreply.github.com")
+    name, email = prepare.commit_identity()
+    git("config", "user.name", name)
+    git("config", "user.email", email)
     for attempt in range(4):
         git("fetch", "-q", "origin", "main")
         git("reset", "-q", "--hard", "origin/main")
