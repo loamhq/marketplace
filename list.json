@@ -95,20 +95,20 @@
       "kind": [
         "app"
       ],
-      "version": "1.0.4",
-      "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.0.4",
+      "version": "1.0.5",
+      "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.0.5",
       "cover": "cover.webp",
       "asset": {
-        "tag": "v1.0.4",
-        "sha256": "6d3bffc68e63dddc8a49e6e5d60a5a87cb2cdd221ebfe830b1069edc1f6c05c0"
+        "tag": "v1.0.5",
+        "sha256": "d66894d368d078132ba27123014fc0973fef9a4d7fe06e8226d769436ad56791"
       },
       "review": {
-        "commit": "75c58ac5086f3d285ecc5d5c11bdb587024e80b4",
+        "commit": "22c78f2cc66ea870ecb5c9d73a1f431eba9c1629",
         "note": {
           "summary": "Commonplace is a book reader and walking audio player for EPUB and PDF files in your vault. It generates paragraph narration on demand using your Google Gemini or OpenAI key, lets you mark sentences and record spoken or typed notes while listening, and keeps each book's highlights and notes in a single Markdown file beside the book.",
           "touches": [
             "Contacts generativelanguage.googleapis.com when a Google Gemini key is configured to voice paragraphs you play or buffer, write short descriptions for figures and tables, and transcribe spoken notes when Dictation is off.",
-            "Contacts api.openai.com as a fallback for paragraph narration and spoken-note transcription when no Google Gemini key is set and an OpenAI key is configured.",
+            "Contacts api.openai.com as a fallback for paragraph narration (over the Realtime WebSocket API) and spoken-note transcription when no Google Gemini key is set and an OpenAI key is configured.",
             "Reads EPUB and PDF files in your chosen vault library folder (defaulting to Books) without modifying the book files.",
             "Runs a Python web server, a 6-hourly audio cache cleanup task, and agent tools on your server, using local ffmpeg for MP3 encoding and optional local tesseract for scanned PDF OCR.",
             "Integrates over loopback with the optional Dictation and reMarkable plugins when they are installed and enabled."
@@ -123,13 +123,13 @@
             "If neither the Dictation plugin nor an API key is available when you use the microphone button, it falls back to your browser's built-in speech recognition service."
           ],
           "changed": [
-            "Nothing widened in what the plugin reaches; bumps version metadata to 1.0.4 and adds an empty .loam-links.json file."
+            "Nothing widened in what the plugin reaches; switches OpenAI fallback voice synthesis to the Realtime WebSocket endpoint on api.openai.com and refines reMarkable reading-place resume banner dismissal and reconciliation."
           ],
-          "since": "1.0.3"
+          "since": "1.0.4"
         },
         "folder": "",
-        "version": "1.0.4",
-        "reviewed_at": "2026-12-07"
+        "version": "1.0.5",
+        "reviewed_at": "2026-12-12"
       }
     },
     {
