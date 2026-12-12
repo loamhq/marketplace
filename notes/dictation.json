@@ -1,16 +1,16 @@
 {
   "id": "dictation",
-  "link": "https://github.com/michaelhejazi/loam-dictation/tree/v1.3.2",
-  "commit": "26eea31711f4e423b06121c4cf86b5199d7fc135",
-  "tag": "v1.3.2",
+  "link": "https://github.com/michaelhejazi/loam-dictation/tree/v1.3.3",
+  "commit": "d0c538691e56b45ef2e29585c0cf31bad868e86d",
+  "tag": "v1.3.3",
   "folder": "",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "reviewed_at": "2026-12-12",
   "model": "gemini-4-argon",
   "standards": "474629cdef56",
   "asset": {
-    "tag": "v1.3.2",
-    "sha256": "8d2738073c0ff942f3834ed21acb385a7dd9548e5849bc2266fe138c039d00c0"
+    "tag": "v1.3.3",
+    "sha256": "3711d73a914ab7c734cea89f13a64b791a2fd1c3806ab690c6469e060fc55f59"
   },
   "note": {
     "summary": "Dictation adds a microphone button to the composer, full-screen editor, and file editor so you can speak into your draft instead of typing. It records your take and sends it through its own plugin server to Google Gemini or OpenAI to transcribe in your chosen style, or uses your browser's built-in live speech recognition when no server key is set.",
@@ -20,25 +20,26 @@
       "api.openai.com from the plugin's server when an OpenAI key is configured and no Google key is present, sending recorded audio, custom vocabulary terms, and (for Clean and Rewrite styles) the raw transcript for text cleanup",
       "Your browser's built-in speech recognition service when you choose 'As you speak' mode or when no server API key is configured",
       "Your current conversation (the agent's name, thread title, and capitalized words from the last 8 messages), your owner and agent names (when creating a terms note), and the file 'Dictation terms.md' in your vault's system folder, read to bias spelling toward names and terms you use",
-      "Runs a local Node server on your Loam host that holds the Google Gemini and OpenAI API keys, reads your dictation terms note, and stores a small Gemini Flash health record ('flash-health.json') in the plugin's private state folder"
+      "Runs a local Node server on your Loam host that holds the Google Gemini and OpenAI API keys, reads your dictation terms note, and stores a small cleanup timing and dismissal record ('flash-health.json') in the plugin's private state folder"
     ],
     "may_change": [
       "Adds a microphone button and an inline recording bar to the composer, full-screen editor, and file editor, and inserts transcribed words at your cursor",
       "Adds a Dictation preferences section in Settings, saves recording preferences in this browser's device settings, and saves a 'gemini-suggestion' plugin setting across devices when you dismiss the Gemini key tip",
       "Can create and open 'Dictation terms.md' in your vault's system folder in Files when you press 'Create terms note' in Dictation settings",
-      "Writes 'flash-health.json' in the plugin's private server state folder with a key hash, model name, miss count, cooldown timestamp, and last fallback reason to avoid repeated slow waits on Gemini Flash",
+      "Writes 'flash-health.json' in the plugin's private server state folder with the active provider, a key hash, model name, miss count, cooldown timestamp, last fallback reason, and slow-key notice dismissal flag",
       "Adds an optional key setup sheet that can verify and save a Google Gemini API key to your Loam Connections settings when you paste one in"
     ],
     "worth_knowing": [
       "It only inserts words into your draft at the cursor; it never sends a message or saves an existing file on its own.",
       "It checks for a Google Gemini key first, then an OpenAI key, and falls back to browser speech recognition if neither key is provided.",
       "With Google, 'Record first' runs a single Gemini Flash pass with storage disabled and falls back to Gemini verbatim transcription if Flash times out, errors, or replies like a chatbot; after one slow or failed Flash take it runs verbatim in parallel, and after repeated misses it cools down Flash for 15, 30, then 60 minutes.",
-      "With OpenAI, 'As I said it' returns the raw transcript directly, while 'Clean' and 'Rewrite' run a second text cleanup request with storage disabled behind a local check that rejects invented proper nouns, large word-count shifts, or chatbot replies."
+      "With OpenAI, 'As I said it' returns the raw transcript directly, while 'Clean' and 'Rewrite' run a second text cleanup request with storage disabled behind a local check that rejects invented proper nouns, large word-count shifts, or chatbot replies, using the same cooldown after repeated slow or refused requests.",
+      "When cleanup is slow or refused repeatedly on 'Clean' or 'Rewrite', a dismissible message above the draft lets you keep going as is, open your key in Settings, or switch to Live mode."
     ],
     "differences": [],
     "changed": [
-      "No new network hosts, keys, or conversation reach: the plugin's server now saves 'flash-health.json' in its private state folder ('LOAM_PLUGIN_PRIVATE') to hedge and cool down Gemini Flash after slow or failed takes, matches the processing label to the chosen style, shows a style-specific fallback notice when Clean or Rewrite could not run, and warns when a take picked up flat microphone levels."
+      "No new network hosts, keys, or conversation reach: replaces the per-take fallback line with a single dismissible slow-key notice after repeated slow or refused cleanup on Google or OpenAI, applies the same repeated-miss cooldown to OpenAI's text cleanup pass, and saves the slow-key dismissal flag in 'flash-health.json' inside the plugin's private state folder."
     ],
-    "since": "1.3.1"
+    "since": "1.3.2"
   }
 }
