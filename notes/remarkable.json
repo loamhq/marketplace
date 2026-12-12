@@ -1,23 +1,23 @@
 {
   "id": "remarkable",
-  "link": "https://github.com/michaelhejazi/loam-remarkable/tree/v1.0.4",
-  "commit": "83b3756c3823f89622c72198cc4ff6dbe9fa7eb8",
-  "tag": "v1.0.4",
+  "link": "https://github.com/michaelhejazi/loam-remarkable/tree/v1.0.6",
+  "commit": "5072b1d044c039525be79a0ba45c5db77d3b0ae8",
+  "tag": "v1.0.6",
   "folder": "",
-  "version": "1.0.4",
-  "reviewed_at": "2026-12-07",
+  "version": "1.0.6",
+  "reviewed_at": "2026-12-12",
   "model": "gemini-4-argon",
-  "standards": "dc482f6a9af1",
+  "standards": "474629cdef56",
   "asset": {
-    "tag": "v1.0.4",
-    "sha256": "c49ca7f122981c42c3dda56f4f32cd3656b21591ff5be49ec187a34782ccf2ca"
+    "tag": "v1.0.6",
+    "sha256": "b1c7ab579e9fff2394799ac13d0626393591ce6f7e6950a52f34664a9200d10e"
   },
   "note": {
     "summary": "Connects your reMarkable tablet to Loam to sync highlights, typed text, and handwritten notes into your vault, typeset and upload EPUBs or PDFs, and let agents browse, read, export, and organize files on the tablet. It runs a local sync server, a 3-minute background check, agent tools, and a loopback service for other plugins.",
     "touches": [
       "Contacts webapp-prod.cloud.remarkable.engineering to exchange your one-time pairing code for a device token and refresh session tokens.",
       "Contacts internal.cloud.remarkable.com to check your account root hash, download document metadata and stroke files, upload PDFs and EPUBs, manage folders and tags, and update reading position.",
-      "Contacts generativelanguage.googleapis.com (or api.openai.com as a fallback) when handwriting transcription is enabled and a Google Gemini or OpenAI key is saved, sending rendered PNG images of handwritten notes or pages along with up to 700 characters of the adjacent book paragraph when available.",
+      "Contacts generativelanguage.googleapis.com (or api.openai.com as a fallback) when handwriting transcription is enabled and a Google Gemini or OpenAI key is saved, sending rendered PNG images of handwritten notes or page slices along with up to 700 characters of the adjacent book paragraph when available.",
       "Reads PDFs and EPUBs from your vault (or a local path you pass to the upload tool) and writes synced Markdown notes, exported PDFs or PNGs, and rendered handwriting images into your chosen vault folders.",
       "Runs a Python server, a scheduled polling script every 3 minutes, Typst typesetting subprocesses, and an agent tool server on your machine, storing pairing tokens and cached blobs in its private plugin folder."
     ],
@@ -34,8 +34,11 @@
     ],
     "differences": [],
     "changed": [
-      "Nothing widened in what the plugin reaches; adds an empty .loam-links.json file and bumps the version number to 1.0.4."
+      "Nothing widened in what the plugin reaches.",
+      "Splits vertically scrolled notebook and inserted pages into screen-sized PNG slices so full scrolled pages are rendered, exported, and transcribed without clipping strokes below the first screen.",
+      "Adds retry handling and error reporting for handwriting transcription and avoids caching empty or failed vision responses.",
+      "Clears stale reading-place notifications after a newer reading place is pushed to the tablet and reports the effective tablet page to connected plugins."
     ],
-    "since": "1.0.3"
+    "since": "1.0.4"
   }
 }
