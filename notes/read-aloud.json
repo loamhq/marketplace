@@ -1,13 +1,17 @@
 {
   "id": "read-aloud",
-  "link": "https://github.com/michaelhejazi/loam-read-aloud/tree/v1.2.6",
-  "commit": "51fb91d4068d0d5a92488e360cef4bddbad580dc",
-  "tag": "v1.2.6",
+  "link": "https://github.com/michaelhejazi/loam-read-aloud/tree/v1.2.7",
+  "commit": "206e42b677cc85d0188fe0abd468b6b84d673d9e",
+  "tag": "v1.2.7",
   "folder": "",
-  "version": "1.2.6",
-  "reviewed_at": "2026-12-06",
+  "version": "1.2.7",
+  "reviewed_at": "2026-12-12",
   "model": "gemini-4-argon",
-  "standards": "dc482f6a9af1",
+  "standards": "474629cdef56",
+  "asset": {
+    "tag": "v1.2.7",
+    "sha256": "d18e2d85f0865c120cca915beb970f30188cd960f07c5545ad2bd7e757c54abd"
+  },
   "note": {
     "summary": "Read aloud adds a speaker button to agent replies and markdown notes in Files so you can listen to them or hear a shorter spoken summary. It runs a local plugin server on your Loam that generates and caches speech using Google Gemini or OpenAI when a key is configured, or falls back to your browser's built-in speech synthesis without a key.",
     "touches": [
@@ -30,8 +34,8 @@
     ],
     "differences": [],
     "changed": [
-      "Nothing widened in what the plugin reaches; Listen is now offered on any reply with speakable words (or a describable table, diagram, or visual block) regardless of length, card blocks and image embeds are skipped when reading aloud, and duration checks allow more tolerance on very short phrases."
+      "Nothing widened in what the plugin reaches; spoken length estimation for audio duration checks now accounts for syllable counts, non-Latin scripts, and punctuation pauses."
     ],
-    "since": "1.2.5"
+    "since": "1.2.6"
   }
 }
