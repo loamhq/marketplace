@@ -1,0 +1,12 @@
+{
+  "id": "google",
+  "name": "Google",
+  "description": "Connect Gmail, Google Calendar, Google Drive, and Google Contacts for every agent on this Loam.",
+  "author": "Loam HQ",
+  "kind": [
+    "extension"
+  ],
+  "version": "1.6.0",
+  "link": "https://github.com/loamhq/google/tree/v1.6.0",
+  "readme": "README.md"
+}
