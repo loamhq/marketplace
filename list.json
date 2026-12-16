@@ -251,6 +251,48 @@
       }
     },
     {
+      "id": "google",
+      "name": "Google",
+      "description": "Connect Gmail, Google Calendar, Google Drive, and Google Contacts for every agent on this Loam.",
+      "author": "Loam HQ",
+      "kind": [
+        "extension"
+      ],
+      "version": "1.6.0",
+      "link": "https://github.com/loamhq/google/tree/v1.6.0",
+      "readme": "README.md",
+      "asset": {
+        "tag": "v1.6.0",
+        "sha256": "25b9c8d1a87a252f8854b3ec30dbeb104fd610c824a8c574bc2e2d7729da7558"
+      },
+      "review": {
+        "commit": "60544c74cd9a663863c1178a37be5839805dc801",
+        "note": {
+          "summary": "Connects one or more Google accounts so agents on your Loam can work with Gmail, Google Calendar, Google Drive, and Google Contacts. Actions that speak for you — sending, replying, or forwarding email, responding to calendar invites, inviting external guests, and sharing Drive files — wait for your approval before running. Runs a local server and agent tool on your machine and talks directly to Google (plus Loam's OAuth relay on hosted Loams).",
+          "touches": [
+            "Google sign-in and Workspace servers (accounts.google.com, oauth2.googleapis.com, openidconnect.googleapis.com, gmailmcp.googleapis.com, calendarmcp.googleapis.com, drivemcp.googleapis.com, people.googleapis.com, gmail.googleapis.com, and www.googleapis.com) to authenticate, read your profile, and read or update your email, calendars, Drive files, and contacts.",
+            "Loam's hosted relay (join.myloam.space) only on hosted Loams configured with a box relay token, to relay OAuth sign-in and token refreshes and report daily request counts per Google service; never contacted on self-hosted Loams.",
+            "A Python server and agent tool on your Loam server, plus a read-only loopback service for peer plugins to check your calendars, contact details, and recent email subjects and timestamps.",
+            "Private files on your server for OAuth client credentials, account tokens, pending approvals, permission grant logs, daily request counts, and downloaded Gmail attachments saved to a private temporary folder outside your vault and removed after 24 hours."
+          ],
+          "may_change": [
+            "Adds a Google section under Settings › Connections to manage connected accounts, choose a default account, grant tool permissions, and review pending approvals.",
+            "Shows inline approval cards in active threads and notifications in Settings when Google requests confirmation or an agent proposes sending mail, responding to an invite, inviting external guests, or sharing a file.",
+            "Adds Google tools and guidance to persona and engineer agents.",
+            "Creates, labels, archives, filters, trashes, restores, or drafts emails, manages personal calendar events, creates, edits, copies, or trashes Drive files, updates Google Contacts, and sends mail, invites, or shares after you approve."
+          ],
+          "worth_knowing": [
+            "On a self-hosted Loam, you create and upload your own Google Cloud OAuth Web application client JSON in Settings.",
+            "Using the one-step full-access setup creates and immediately deletes temporary check items in Gmail, Calendar, and Drive so Google can record your persistent tool choices, while destructive actions such as trashing files or deleting events still ask per call.",
+            "When an agent proposes sending an email without an existing draft, the plugin creates a companion draft in Gmail and deletes that draft once the email is sent, cancelled, declined, or expired after seven days."
+          ]
+        },
+        "folder": "",
+        "version": "1.6.0",
+        "reviewed_at": "2026-12-16"
+      }
+    },
+    {
       "id": "mist-trail",
       "name": "Mist Trail",
       "description": "Waterfall spray, fir shade and cedar bark: a cool, fresh Loam that feels like a morning walk.",
