@@ -1,0 +1,28 @@
+# Direct plugin submission: triggered from Loam or https://myloam.space/market/submit
+# with a public GitHub repository (and optional release tag).
+name: submit
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "GitHub repository (owner/name)"
+        required: true
+        type: string
+      tag:
+        description: "Optional release tag (defaults to latest vX.Y.Z tag)"
+        required: false
+        default: ""
+        type: string
+permissions: {}
+concurrency:
+  group: submit-${{ inputs.repo }}
+  cancel-in-progress: false
+jobs:
+  submit:
+    permissions:
+      contents: write
+    uses: ./.github/workflows/_review-submission.yml
+    with:
+      repo: ${{ inputs.repo }}
+      tag: ${{ inputs.tag }}
+    secrets: inherit

@@ -1,0 +1,92 @@
+# Reusable 3-job isolated reviewer for direct repository submissions and
+# automatic release-tag updates. Same privilege separation as review.yml:
+# - gate: read-only, no model key
+# - review: model key only, no write permission
+# - decide: write permission only, no model key; acts on closed outcomes only
+name: review-submission
+on:
+  workflow_call:
+    inputs:
+      repo:
+        required: true
+        type: string
+      tag:
+        required: false
+        default: ""
+        type: string
+permissions: {}
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      action: ${{ steps.prepare.outputs.action }}
+      key: ${{ steps.prepare.outputs.key }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - id: prepare
+        name: The checks that need no model
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          SUBMIT_REPO: ${{ inputs.repo }}
+          SUBMIT_TAG: ${{ inputs.tag }}
+        run: python3 review/prepare.py submit --out "$RUNNER_TEMP/review"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: gate-${{ steps.prepare.outputs.key }}
+          path: ${{ runner.temp }}/review
+          retention-days: 7
+
+  review:
+    needs: gate
+    if: needs.gate.outputs.action == 'review'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: gate-${{ needs.gate.outputs.key }}
+          path: ${{ runner.temp }}/review
+      - name: One fresh model run
+        env:
+          GEMINI_API_KEY: ${{ secrets.LOAM_REVIEW_GEMINI_KEY }}
+        run: python3 review/review.py "$RUNNER_TEMP/review"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: verdict-${{ needs.gate.outputs.key }}
+          path: ${{ runner.temp }}/review/verdict.json
+          retention-days: 30
+
+  decide:
+    needs: [gate, review]
+    if: always() && needs.gate.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: gate-${{ needs.gate.outputs.key }}
+          path: ${{ runner.temp }}/review
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        if: needs.review.result == 'success'
+        with:
+          name: verdict-${{ needs.gate.outputs.key }}
+          path: ${{ runner.temp }}/review
+      - name: Record outcome, and list on a pass
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 review/decide.py "$RUNNER_TEMP/review"

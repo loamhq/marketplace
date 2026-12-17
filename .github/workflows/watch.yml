@@ -1,0 +1,45 @@
+# Automatic update watcher: checks every listed plugin repository every 15 minutes
+# for a newer release tag and runs the exact same isolated reviewer on it.
+name: watch
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: watch-listings
+  cancel-in-progress: false
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      has_updates: ${{ steps.scan.outputs.has_updates }}
+      updates: ${{ steps.scan.outputs.updates }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - id: scan
+        name: Check listed repositories for newer release tags
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 review/watch.py --max 5
+
+  review:
+    needs: detect
+    if: needs.detect.outputs.has_updates == 'true'
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        target: ${{ fromJson(needs.detect.outputs.updates) }}
+    uses: ./.github/workflows/_review-submission.yml
+    with:
+      repo: ${{ matrix.target.repo }}
+      tag: ${{ matrix.target.tag }}
+    secrets: inherit

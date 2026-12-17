@@ -45,6 +45,9 @@ API = os.environ.get("GITHUB_API_URL", "https://api.github.com")
 LISTING_FILE = re.compile(r"^listings/([a-z][a-z0-9-]*)\.json$")
 LINK = re.compile(r"^https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/tree/([^/?#]+)((?:/[^?#]*)?)$")
 SHA = re.compile(r"^[0-9a-f]{40}$")
+OWNER_OR_REPO = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$")
+TAG_NAME = re.compile(r"^[A-Za-z0-9._+-]{1,80}$")
+SEMVER_TAG = re.compile(r"^v?(\d+)\.(\d+)\.(\d+)$")
 MARKER = "loam-review:"
 BOT = "github-actions[bot]"
 
@@ -419,7 +422,9 @@ def diff_of(before: list[dict], after: list[dict]) -> str:
 
 
 def plugin_at(lp, src: dict, commit: str, folder_path: str, pid: str, version, work: Path, tag: str):
-    repo_dir = download(src, commit, work / f"repo-{commit[:12]}")
+    repo_dir = work / f"repo-{commit[:12]}"
+    if not (repo_dir / ".loam-links.json").is_file():
+        repo_dir = download(src, commit, repo_dir)
     folder = repo_dir / folder_path if folder_path else repo_dir
     if not folder.is_dir():
         raise Refuse(f"github.com/{src['owner']}/{src['repo']} has no folder `{folder_path}` at {tag}.")
@@ -493,14 +498,16 @@ def folder_packet(lp, folder: Path, listing: dict, *,
 
 
 def build_packet(listing: dict, prior_note: dict | None, work: Path,
-                 previous_listing: dict | None = None) -> tuple[dict, dict]:
+                 previous_listing: dict | None = None, *,
+                 refs: dict | None = None, lp=None, public_checked: bool = False) -> tuple[dict, dict]:
     """The packet for the model and the facts for the decision. Raises Refuse."""
     pid = listing["id"]
     src = parse_link(listing["link"])
-    check_public(src, os.environ.get("GITHUB_REPOSITORY"))
-    refs = _refs(f"{src['owner']}/{src['repo']}")
+    if not public_checked:
+        check_public(src, os.environ.get("GITHUB_REPOSITORY"))
+    refs = refs if refs is not None else _refs(f"{src['owner']}/{src['repo']}")
     commit, tag, folder_path = pin(src, refs)
-    lp = loam_reader(work)
+    lp = lp if lp is not None else loam_reader(work)
     manifest, decl, warnings, texts, others = plugin_at(lp, src, commit, folder_path, pid,
                                                         listing.get("version"), work, tag)
     update = None
@@ -612,29 +619,272 @@ def local(listing_path: Path, prior: Path | None, out: Path) -> dict:
     return {"id": pid, **meta, "listing": listing_hash(text), "action": "review"}
 
 
+def parse_repo_spec(spec: str) -> tuple[str, str]:
+    """Validate and split ``owner/repo`` (or a GitHub repo URL)."""
+    raw = (spec or "").strip()
+    if raw.startswith("https://github.com/"):
+        raw = raw[len("https://github.com/"):].split("?", 1)[0].split("#", 1)[0].strip("/")
+    parts = [p for p in raw.split("/") if p]
+    if len(parts) < 2:
+        raise Refuse("Expected a GitHub repository like `owner/repo`.")
+    owner, repo = parts[0], parts[1].removesuffix(".git")
+    for label, value in (("owner", owner), ("repository", repo)):
+        if not OWNER_OR_REPO.match(value) or ".." in value or value in (".", ".."):
+            raise Refuse(f"Invalid GitHub {label} name `{value}`.")
+    return owner, repo
+
+
+def parse_semver_tag(tag: str) -> tuple[int, int, int] | None:
+    m = SEMVER_TAG.match((tag or "").strip())
+    return (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+
+
+def latest_semver_tag(tags: dict[str, str]) -> tuple[str, str, tuple[int, int, int]]:
+    """Highest plain ``vX.Y.Z`` / ``X.Y.Z`` release tag, preferring ``v``-prefixed on tie."""
+    candidates = []
+    for name, sha in tags.items():
+        ver = parse_semver_tag(name)
+        if ver is not None and SHA.match(sha):
+            candidates.append((ver, 1 if name.startswith("v") else 0, name, sha))
+    if not candidates:
+        raise Refuse("No release tag (like `v1.0.0`) was found in the repository. Tag a release first.")
+    ver, _, name, sha = max(candidates)
+    return name, sha, ver
+
+
+def status_relpath(owner: str, repo: str) -> Path:
+    """Relative path under the marketplace root for a repo's review status record."""
+    o, r = parse_repo_spec(f"{owner}/{repo}")
+    return Path("status") / o.lower() / f"{r.lower()}.json"
+
+
+def _author_links_from(raw_links) -> list[dict]:
+    if not isinstance(raw_links, list):
+        raise Refuse("`author_links` in PLUGIN.md must be a list of links.")
+    out = []
+    for item in raw_links:
+        if isinstance(item, str):
+            out.append({"url": item.strip()})
+        elif isinstance(item, dict):
+            entry = {}
+            if "label" in item and item["label"] is not None:
+                entry["label"] = str(item["label"])
+            if "url" in item and item["url"] is not None:
+                entry["url"] = str(item["url"]).strip()
+            out.append(entry)
+        else:
+            raise Refuse("Each item in `author_links` must be a URL or `{label, url}`.")
+    return out
+
+
+def synthesize_listing(owner: str, repo: str, tag: str, manifest: dict,
+                       raw_fm: dict, existing: dict | None) -> dict:
+    """Build ``listings/<id>.json`` from a repo's ``PLUGIN.md`` and any existing listing.
+
+    - New plugins MUST opt in via ``market: true`` in ``PLUGIN.md``.
+    - Existing listings MUST come from the same ``owner/repo`` (case-insensitive);
+      ``market: false`` opts out of automatic updates.
+    - ``featured`` is preserved ONLY from ``existing`` and never taken from ``PLUGIN.md``.
+    """
+    pid = manifest["id"]
+    folder_path = ""
+    if existing is not None:
+        was = parse_link(existing["link"])
+        if (was["owner"].lower(), was["repo"].lower()) != (owner.lower(), repo.lower()):
+            raise Refuse(f"`{pid}` is already listed from github.com/{was['owner']}/{was['repo']}; "
+                         f"a submission from github.com/{owner}/{repo} cannot take over its id.")
+        if raw_fm.get("market") is False:
+            raise Refuse(f"`{pid}` sets `market: false` in PLUGIN.md, so Market listing is turned off.")
+        folder_path = was["path"]
+    else:
+        if raw_fm.get("market") is not True:
+            raise Refuse(f"Add `market: true` to `PLUGIN.md` in github.com/{owner}/{repo} and tag a "
+                         f"release to confirm you want it listed in Loam's Market.")
+
+    tag_ver = parse_semver_tag(tag)
+    if tag_ver is not None and manifest["version"] != ".".join(str(x) for x in tag_ver):
+        raise Refuse(f"Release tag `{tag}` does not match PLUGIN.md version `{manifest['version']}`.")
+
+    desc = raw_fm.get("description") if isinstance(raw_fm.get("description"), str) and raw_fm.get("description").strip() else None
+    if not desc and isinstance(existing, dict):
+        ex_desc = existing.get("description")
+        desc = ex_desc if isinstance(ex_desc, str) and ex_desc.strip() else None
+    if not desc:
+        raise Refuse("`PLUGIN.md` needs a one-sentence `description` (at most 200 characters) for the Market.")
+
+    author_name = manifest["author"]
+    author: str | dict = author_name
+    if "author_links" in raw_fm and raw_fm["author_links"] is not None:
+        links = _author_links_from(raw_fm["author_links"])
+        if links:
+            author = {"name": author_name, "links": links}
+    elif isinstance(existing, dict) and isinstance(existing.get("author"), dict):
+        old_name = existing["author"].get("name")
+        if isinstance(old_name, str) and " ".join(old_name.split()) == " ".join(author_name.split()):
+            links = existing["author"].get("links") or []
+            if links:
+                author = {"name": author_name, "links": links}
+
+    link = f"https://github.com/{owner}/{repo}/tree/{tag}" + (f"/{folder_path}" if folder_path else "")
+    listing: dict = {
+        "id": pid,
+        "name": manifest["name"],
+        "description": " ".join(desc.split()),
+        "author": author,
+        "kind": list(manifest["kind"]),
+        "version": manifest["version"],
+        "link": link,
+    }
+    for field in ("homepage", "readme"):
+        val = raw_fm.get(field)
+        if isinstance(val, str) and val.strip():
+            listing[field] = val.strip()
+        elif isinstance(existing, dict) and isinstance(existing.get(field), str) and existing[field].strip():
+            listing[field] = existing[field].strip()
+
+    cover = raw_fm.get("cover") if isinstance(raw_fm.get("cover"), str) and raw_fm.get("cover").strip() else None
+    cover_dark = raw_fm.get("cover_dark") if isinstance(raw_fm.get("cover_dark"), str) and raw_fm.get("cover_dark").strip() else None
+    if cover:
+        listing["cover"] = cover.strip()
+        if cover_dark:
+            listing["cover_dark"] = cover_dark.strip()
+    elif isinstance(existing, dict):
+        ex_cover = existing.get("cover") or existing.get("image")
+        if isinstance(ex_cover, str) and ex_cover.strip():
+            listing["cover"] = ex_cover.strip()
+        if cover_dark:
+            listing["cover_dark"] = cover_dark.strip()
+        elif isinstance(existing.get("cover_dark"), str) and existing["cover_dark"].strip():
+            listing["cover_dark"] = existing["cover_dark"].strip()
+    elif cover_dark:
+        listing["cover_dark"] = cover_dark.strip()
+
+    if isinstance(existing, dict) and existing.get("featured") is True:
+        listing["featured"] = True
+
+    return check_listing(json.dumps(listing, ensure_ascii=False), pid)
+
+
+def submit(repo_spec: str, tag: str | None, out: Path, *,
+           work: Path | None = None, lp=None, refs: dict | None = None,
+           skip_public_check: bool = False) -> tuple[dict, dict]:
+    """Prepare a direct repository submission (no marketplace PR)."""
+    owner, repo = parse_repo_spec(repo_spec)
+    full = f"{owner}/{repo}"
+    ctx: dict = {"mode": "submit", "repo": full}
+    if tag:
+        tag = tag.strip()
+        if not TAG_NAME.match(tag) or ".." in tag:
+            raise Refuse(f"Invalid release tag `{tag}`.")
+        ctx["tag"] = tag
+    try:
+        if not skip_public_check:
+            check_public({"owner": owner, "repo": repo}, os.environ.get("GITHUB_REPOSITORY"))
+        refs = refs if refs is not None else _refs(full)
+        if tag:
+            commit, resolved_tag, _ = pin({"owner": owner, "repo": repo, "ref": tag, "path": ""}, refs)
+        else:
+            resolved_tag, commit, _ = latest_semver_tag(refs["tags"])
+        ctx["tag"] = resolved_tag
+        ctx["commit"] = commit
+
+        work = work or Path(tempfile.mkdtemp(prefix="submit-"))
+        lp = lp if lp is not None else loam_reader(work)
+        repo_dir = work / f"repo-{commit[:12]}"
+        if not (repo_dir / ".loam-links.json").is_file():
+            repo_dir = download({"owner": owner, "repo": repo}, commit, repo_dir)
+        plugin_md = repo_dir / "PLUGIN.md"
+        if not plugin_md.is_file():
+            raise Refuse(f"github.com/{full} has no `PLUGIN.md` at the repository root at `{resolved_tag}`.")
+        raw_text = plugin_md.read_text(encoding="utf-8")
+        try:
+            raw_fm, _ = lp.parse_frontmatter(raw_text)
+        except lp.ManifestError as exc:
+            raise Refuse(f"Loam cannot read `PLUGIN.md`: {exc}.") from None
+        try:
+            found = lp.read_folder(repo_dir, None)
+        except lp.ManifestError as exc:
+            raise Refuse(f"Loam cannot read `PLUGIN.md`: {exc}.") from None
+        manifest = found["manifest"]
+        pid = manifest["id"]
+        ctx["id"] = pid
+        ctx["name"] = manifest["name"]
+        ctx["version"] = manifest["version"]
+
+        prior_path = ROOT / "listings" / f"{pid}.json"
+        existing = json.loads(prior_path.read_text(encoding="utf-8")) if prior_path.is_file() else None
+        prior_note = prior_note_of(pid)
+
+        listing = synthesize_listing(owner, repo, resolved_tag, manifest, raw_fm, existing)
+        listing_text = json.dumps(listing, indent=2, ensure_ascii=False) + "\n"
+        key = listing_hash(listing_text)
+
+        if (prior_note and existing and prior_note.get("commit") == commit
+                and prior_note.get("link") == listing["link"] and existing == listing):
+            return {
+                **ctx,
+                "action": "already_listed",
+                "link": listing["link"],
+                "listing": key,
+                "listing_data": listing,
+            }, ctx
+
+        packet, meta = build_packet(listing, prior_note, work, previous_listing=existing,
+                                    refs=refs, lp=lp, public_checked=True)
+        (out / "packet.json").write_text(json.dumps(packet, ensure_ascii=False), encoding="utf-8")
+        return {
+            **ctx,
+            **meta,
+            "action": "review",
+            "listing": key,
+            "listing_data": listing,
+        }, ctx
+    except Refuse as exc:
+        exc.submit_ctx = ctx  # type: ignore[attr-defined]
+        raise
+
+
 def main(argv: list[str]) -> int:
     out = Path(argv[argv.index("--out") + 1])
     out.mkdir(parents=True, exist_ok=True)
+    mode = argv[0]
     try:
-        if argv[0] == "github":
+        if mode == "github":
             decision = github(out)
+        elif mode == "submit":
+            repo_spec = argv[argv.index("--repo") + 1] if "--repo" in argv else os.environ.get("SUBMIT_REPO", "")
+            tag = argv[argv.index("--tag") + 1] if "--tag" in argv else (os.environ.get("SUBMIT_TAG") or None)
+            decision, _ = submit(repo_spec, tag or None, out)
         else:
             prior = Path(argv[argv.index("--prior") + 1]) if "--prior" in argv else None
             decision = local(Path(argv[1]), prior, out)
     except Refuse as exc:
         decision = {"action": "refuse", "reasons": [str(exc)]}
-        try:
-            event = json.loads(Path(os.environ.get("REVIEW_EVENT_PATH") or os.environ.get("GITHUB_EVENT_PATH", "/dev/null")).read_text() or "{}")
-            pr = event.get("pull_request") or {}
-            decision.update(number=pr.get("number"), head=(pr.get("head") or {}).get("sha"))
-        except (OSError, ValueError):
-            pass
+        if mode == "submit":
+            decision.update(getattr(exc, "submit_ctx", {"mode": "submit"}))
+            if "repo" not in decision:
+                raw_repo = argv[argv.index("--repo") + 1] if "--repo" in argv else os.environ.get("SUBMIT_REPO", "")
+                try:
+                    o, r = parse_repo_spec(raw_repo)
+                    decision["repo"] = f"{o}/{r}"
+                except Refuse:
+                    pass
+        else:
+            try:
+                event = json.loads(Path(os.environ.get("REVIEW_EVENT_PATH") or os.environ.get("GITHUB_EVENT_PATH", "/dev/null")).read_text() or "{}")
+                pr = event.get("pull_request") or {}
+                decision.update(number=pr.get("number"), head=(pr.get("head") or {}).get("sha"))
+            except (OSError, ValueError):
+                pass
     (out / "decision.json").write_text(json.dumps(decision, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps({k: v for k, v in decision.items() if k != "scan"}, ensure_ascii=False))
+    print(json.dumps({k: v for k, v in decision.items() if k not in ("scan", "listing_data")}, ensure_ascii=False))
     gh_out = os.environ.get("GITHUB_OUTPUT")
     if gh_out:
+        key_src = f"{decision.get('repo', '')}@{decision.get('tag', '')}@{decision.get('id', '')}"
+        artifact_key = hashlib.sha256(key_src.encode()).hexdigest()[:16]
         with open(gh_out, "a", encoding="utf-8") as fh:
             fh.write(f"action={decision['action']}\n")
+            fh.write(f"key={artifact_key}\n")
     return 0
 
 

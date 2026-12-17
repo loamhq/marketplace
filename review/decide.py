@@ -45,9 +45,9 @@ def safe(text: str) -> str:
 
 
 def final(decision: dict, verdict: dict | None) -> tuple[str, list[str]]:
-    """The outcome, from closed sets only: "pass", "refuse", "skip", "remove", "error"."""
+    """The outcome, from closed sets only: "pass", "refuse", "skip", "remove", "already_listed", "error"."""
     action = decision.get("action")
-    if action in ("refuse", "skip", "remove"):
+    if action in ("refuse", "skip", "remove", "already_listed"):
         return action, []
     if action != "review" or not verdict:
         return "error", ["the review did not run"]
@@ -141,6 +141,146 @@ def git(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
 
 
+def _run_url() -> str | None:
+    server = os.environ.get("GITHUB_SERVER_URL")
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    run_id = os.environ.get("GITHUB_RUN_ID")
+    if server and repo and run_id:
+        return f"{server}/{repo}/actions/runs/{run_id}"
+    return None
+
+
+def status_record(decision: dict, verdict: dict | None, outcome: str, extra: list[str], *,
+                  existing_note: dict | None = None) -> dict:
+    """Structured status written to ``status/<owner>/<repo>.json`` for direct submissions."""
+    v = verdict or {}
+    state = "listed" if outcome in ("pass", "already_listed") else ("refused" if outcome == "refuse" else "error")
+    reasons: list = []
+    if state == "refused":
+        for r in v.get("reasons") or []:
+            if isinstance(r, dict):
+                reasons.append({k: str(r.get(k, "")) for k in ("standard", "finding", "fix")})
+        for r in (decision.get("reasons") or []) + extra:
+            reasons.append(str(r))
+    elif state == "error":
+        for r in extra or ["the review could not finish"]:
+            reasons.append(str(r))
+    note_body = (v.get("note") or (existing_note or {}).get("note")) if state in ("listed", "refused") else None
+    run = v.get("run") or {}
+    rec: dict = {
+        "state": state,
+        "repo": decision.get("repo"),
+        "id": decision.get("id"),
+        "name": decision.get("name") or (decision.get("listing_data") or {}).get("name"),
+        "version": decision.get("version") or (existing_note or {}).get("version"),
+        "tag": decision.get("tag") or (existing_note or {}).get("tag"),
+        "commit": decision.get("commit") or (existing_note or {}).get("commit"),
+        "link": decision.get("link") or (existing_note or {}).get("link"),
+        "reviewed_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "standards": standards_hash(),
+    }
+    if run.get("model"):
+        rec["model"] = run["model"]
+    if reasons:
+        rec["reasons"] = reasons
+    questions = v.get("questions") or []
+    if state == "refused" and questions:
+        rec["questions"] = [str(q) for q in questions]
+    if isinstance(note_body, dict) and note_body.get("summary"):
+        rec["note"] = note_body
+    url = _run_url()
+    if url:
+        rec["run_url"] = url
+    return {k: val for k, val in rec.items() if val is not None}
+
+
+def apply_submit_files(root: Path, decision: dict, verdict: dict | None,
+                       outcome: str, extra: list[str]) -> tuple[list[str], str]:
+    """Apply a direct submission's outcome to ``root``. Returns ``(git_paths, commit_msg)``.
+
+    On ``refuse`` or ``error``, ``listings/``, ``notes/`` and ``list.json`` are
+    never touched so any previously reviewed version remains live.
+    """
+    repo_spec = decision.get("repo") or ""
+    status_rel = None
+    if repo_spec:
+        owner, repo_name = prepare.parse_repo_spec(repo_spec)
+        status_rel = prepare.status_relpath(owner, repo_name)
+
+    if outcome == "pass":
+        listing_data = decision.get("listing_data")
+        pid = decision.get("id")
+        if not isinstance(listing_data, dict) or not isinstance(pid, str):
+            raise SystemExit("submit pass missing listing_data or id")
+        listing = prepare.check_listing(json.dumps(listing_data, ensure_ascii=False), pid)
+        new_src = prepare.parse_link(listing["link"])
+        existing_path = root / "listings" / f"{pid}.json"
+        if existing_path.is_file():
+            ex = json.loads(existing_path.read_text(encoding="utf-8"))
+            ex_src = prepare.parse_link(ex["link"])
+            if (ex_src["owner"].lower(), ex_src["repo"].lower()) != (new_src["owner"].lower(), new_src["repo"].lower()):
+                # Guard against a race where two repos claimed the same new id simultaneously.
+                outcome = "refuse"
+                extra = [f"`{pid}` was just listed from github.com/{ex_src['owner']}/{ex_src['repo']}; "
+                         f"choose a different plugin id."]
+        if outcome == "pass":
+            listing_path = root / "listings" / f"{pid}.json"
+            listing_path.parent.mkdir(exist_ok=True)
+            listing_path.write_text(json.dumps(listing, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            note_path = root / "notes" / f"{pid}.json"
+            note_path.parent.mkdir(exist_ok=True)
+            note_path.write_text(json.dumps(note_record(decision, verdict), indent=2, ensure_ascii=False) + "\n",
+                                 encoding="utf-8")
+            paths = ["listings", "notes", "list.json"]
+            if status_rel:
+                sp = root / status_rel
+                sp.parent.mkdir(parents=True, exist_ok=True)
+                sp.write_text(json.dumps(status_record(decision, verdict, outcome, extra),
+                                         indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                paths.append("status")
+            sys.path.insert(0, str(ROOT))
+            import build  # noqa: PLC0415
+            if build.main(["--fail-unreviewed"], root=root) != 0:
+                raise SystemExit("build.py --fail-unreviewed failed")
+            ver = decision.get("version") or ""
+            return paths, f"List {pid} {ver}".strip()
+
+    if not status_rel:
+        return [], ""
+    existing_note = None
+    if outcome == "already_listed" and decision.get("id"):
+        np = root / "notes" / f"{decision['id']}.json"
+        if np.is_file():
+            existing_note = json.loads(np.read_text(encoding="utf-8"))
+    sp = root / status_rel
+    sp.parent.mkdir(parents=True, exist_ok=True)
+    sp.write_text(json.dumps(status_record(decision, verdict, outcome, extra, existing_note=existing_note),
+                             indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    label = "listed" if outcome == "already_listed" else outcome
+    return ["status"], f"Review {repo_spec}: {label}"
+
+
+def publish_submit(decision: dict, verdict: dict | None, outcome: str, extra: list[str]) -> None:
+    """Commit and push the outcome of a direct submission to ``main``."""
+    name, email = prepare.commit_identity()
+    git("config", "user.name", name)
+    git("config", "user.email", email)
+    for attempt in range(4):
+        git("fetch", "-q", "origin", "main")
+        git("reset", "-q", "--hard", "origin/main")
+        paths, message = apply_submit_files(ROOT, decision, verdict, outcome, extra)
+        if not paths:
+            return
+        git("add", "-A", *paths)
+        if git("diff", "--cached", "--quiet").returncode == 0:
+            return
+        git("commit", "-q", "-m", message)
+        if git("push", "-q", "origin", "HEAD:main").returncode == 0:
+            return
+        time.sleep(3 * (attempt + 1))
+    raise SystemExit("could not push submission result")
+
+
 def publish(pid: str, record: dict | None, message: str) -> None:
     """The note (or its removal) and list.json, on the default branch."""
     name, email = prepare.commit_identity()
@@ -155,7 +295,7 @@ def publish(pid: str, record: dict | None, message: str) -> None:
             path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         else:
             path.unlink(missing_ok=True)
-        done = subprocess.run([sys.executable, "build.py"], cwd=ROOT, capture_output=True, text=True)
+        done = subprocess.run([sys.executable, "build.py", "--fail-unreviewed"], cwd=ROOT, capture_output=True, text=True)
         if done.returncode:
             raise SystemExit(f"build.py failed: {done.stderr}")
         git("add", "-A", "notes", "list.json")
@@ -177,6 +317,9 @@ def main(argv: list[str]) -> int:
     print(json.dumps({"outcome": outcome, "extra": extra}))
     if outcome == "skip":
         return 0
+    if decision.get("mode") == "submit":
+        publish_submit(decision, verdict, outcome, extra)
+        return 0 if outcome in ("pass", "already_listed", "refuse") else 1
     repo, number = os.environ["GITHUB_REPOSITORY"], decision.get("number")
     if not number:
         number = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())["pull_request"]["number"]
