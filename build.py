@@ -251,8 +251,7 @@ def text_of(data: dict) -> str:
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
-def main(argv: list[str]) -> int:
-    root = HERE
+def main(argv: list[str], root: Path = HERE) -> int:
     waiting: list[str] = []
     data, errors = build(root, waiting)
     for line in errors:
@@ -272,6 +271,11 @@ def main(argv: list[str]) -> int:
         print(f"{len(data['plugins'])} listings, all well formed")
         return 0
     if errors:
+        return 1
+    if "--fail-unreviewed" in argv and waiting:
+        print("refusing to write list.json: every listing on main must pass a "
+              "pull-request review first (open a PR so Loam's reviewer runs)",
+              file=sys.stderr)
         return 1
     (root / "list.json").write_text(text_of(data), encoding="utf-8")
     print(f"list.json: {len(data['plugins'])} listings")
