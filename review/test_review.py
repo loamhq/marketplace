@@ -373,6 +373,29 @@ with tempfile.TemporaryDirectory() as tmp:
     (root / "listings" / "old.json").write_text(json.dumps({**listing, "link": link.replace("v1.0.0", "v1.1.0")}))
     check("a new link for it waits for its review", build.build(root)[0]["plugins"], [])
 
+# -- build.py --fail-unreviewed refuses to drop a live listing on main -----------
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    (root / "listings").mkdir()
+    (root / "notes").mkdir()
+    link_v1 = "https://github.com/sam/loam-pet/tree/v1.0.0"
+    link_v2 = "https://github.com/sam/loam-pet/tree/v1.0.1"
+    listing = {"id": "pet", "name": "Pet", "description": "Pet.", "author": "Sam", "kind": ["theme"],
+               "version": "1.0.0", "link": link_v1}
+    (root / "listings" / "pet.json").write_text(json.dumps(listing))
+    (root / "notes" / "pet.json").write_text(json.dumps({
+        "id": "pet", "link": link_v1, "commit": A, "version": "1.0.0", "note": {"summary": "Pet."}
+    }))
+    check("build.py --fail-unreviewed succeeds when all listings are reviewed",
+          build.main(["--fail-unreviewed"], root=root), 0)
+    before = (root / "list.json").read_text(encoding="utf-8")
+    check("list.json carries the reviewed listing", '"pet"' in before, True)
+    (root / "listings" / "pet.json").write_text(json.dumps({**listing, "version": "1.0.1", "link": link_v2}))
+    check("build.py --fail-unreviewed fails when a listing was pushed without review",
+          build.main(["--fail-unreviewed"], root=root), 1)
+    check("list.json is untouched when --fail-unreviewed refuses",
+          (root / "list.json").read_text(encoding="utf-8"), before)
+
 # -- commit_identity resolves from GitHub API without literal noreply addresses --
 import os
 import urllib.error

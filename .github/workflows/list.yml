@@ -28,7 +28,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          python3 build.py
+          python3 build.py --fail-unreviewed
           if ! git diff --quiet list.json; then
             python3 -c 'import subprocess, sys; sys.path.insert(0, "review"); import prepare; n, e = prepare.commit_identity(); subprocess.run(["git", "config", "user.name", n], check=True); subprocess.run(["git", "config", "user.email", e], check=True)'
             git commit -m "Build list.json" list.json
