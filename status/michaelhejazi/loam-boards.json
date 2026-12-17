@@ -1,0 +1,44 @@
+{
+  "state": "listed",
+  "repo": "michaelhejazi/loam-boards",
+  "id": "boards",
+  "name": "Boards",
+  "version": "0.3.6",
+  "tag": "v0.3.6",
+  "commit": "45d02d7d8bddf1ad8573b7cb93329a977d62b1d0",
+  "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.6",
+  "reviewed_at": "2026-12-17T22:55:01Z",
+  "standards": "474629cdef56",
+  "model": "gemini-4-argon",
+  "note": {
+    "summary": "Boards gives you a shared card board across Chats and optional per-conversation boards where you and your agents can jot notes and checkable tasks, with an action to start a new conversation quoting any card. Every board is stored as a Markdown file in your vault, and a scheduled Python script on your server removes expired items. Nothing leaves your server.",
+    "touches": [
+      "Your conversations and their associated board Markdown files in the vault, reading and writing them when you view or edit a thread board or when the expiry schedule runs",
+      "The Boards folder in your vault and the shared Chat board Markdown file inside it, creating, reading, and writing them in the browser and on the server during scheduled expiry sweeps",
+      "Your owner profile name to attribute notes you add, and this plugin's own settings",
+      "Your server, running a Python cleanup script on an hourly and daily schedule and reading an optional retention list from the plugin's data folder if present",
+      "Your agents' persona instructions, adding a short note about where active boards live and how card items are formatted"
+    ],
+    "may_change": [
+      "Adds a Board button to the desktop side rail and phone top bar that opens the shared Chat board overlay, plus an optional Board button and panel in conversation headers",
+      "Opens a new conversation composer draft pre-filled with a quoted card when you choose Start a thread from a card's menu",
+      "Adds Chat board and Thread boards switches under Settings, Plugins, Boards",
+      "Formats board Markdown files in the Files viewer so frontmatter and inline HTML metadata comments stay hidden while editing",
+      "Creates and updates Chat board.md and per-conversation board Markdown files in your vault when used, and removes items after their expiry date (plus dated lines older than 14 days on a general thread board)",
+      "Stores unsaved board edits temporarily in browser session storage so concurrent edits can be recovered"
+    ],
+    "worth_knowing": [
+      "Requires Loam 0.2.35 or later.",
+      "On new installs, Chat board starts on and Thread boards starts off; turning either switch off hides its buttons and stops its agent instructions while leaving existing board files untouched.",
+      "While a thread board is mounted or the Chat board is open in a visible tab, the browser polls your server every 2.5 seconds for updates from agents or other tabs.",
+      "If you have a conversation with the id general, the daily schedule removes lines starting with a YYYY-MM-DD date after 14 days unless they carry an explicit expiry date or match a saved SHA-256 digest in keep-dated-lines.json inside the plugin's data folder."
+    ],
+    "differences": [],
+    "changed": [
+      "Nothing widened in what the plugin reaches since 0.3.5.",
+      "Updates screenshots, the listing description, and the README and plugin guide, and moves version history into a changelog file without changing any runtime code."
+    ],
+    "since": "0.3.5"
+  },
+  "run_url": "https://github.com/loamhq/marketplace/actions/runs/50177566772"
+}

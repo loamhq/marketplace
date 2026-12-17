@@ -1,12 +1,12 @@
 {
   "id": "boards",
   "name": "Boards",
-  "description": "Keep a board beside each thread, one shared Chat board for quick thoughts, or both — as cards or Markdown.",
+  "description": "A board you share with your agents: jot notes and tasks as cards, see what they add, and start a thread from any card.",
   "author": "Michael Hejazi",
   "kind": [
     "extension"
   ],
-  "version": "0.3.5",
-  "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.5",
+  "version": "0.3.6",
+  "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.6",
   "cover": "cover.webp"
 }
