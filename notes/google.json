@@ -1,19 +1,19 @@
 {
   "id": "google",
-  "link": "https://github.com/loamhq/google/tree/v1.6.0",
-  "commit": "60544c74cd9a663863c1178a37be5839805dc801",
-  "tag": "v1.6.0",
+  "link": "https://github.com/loamhq/google/tree/v1.6.1",
+  "commit": "75974812d47faddd260a3344fb97c548ec01824a",
+  "tag": "v1.6.1",
   "folder": "",
-  "version": "1.6.0",
-  "reviewed_at": "2026-12-16",
+  "version": "1.6.1",
+  "reviewed_at": "2026-12-17",
   "model": "gemini-4-argon",
   "standards": "474629cdef56",
   "asset": {
-    "tag": "v1.6.0",
-    "sha256": "25b9c8d1a87a252f8854b3ec30dbeb104fd610c824a8c574bc2e2d7729da7558"
+    "tag": "v1.6.1",
+    "sha256": "2af46ced49213d10b67f9256e38064949df8dda745c16d800cdf2b755b052513"
   },
   "note": {
-    "summary": "Connects one or more Google accounts so agents on your Loam can work with Gmail, Google Calendar, Google Drive, and Google Contacts. Actions that speak for you — sending, replying, or forwarding email, responding to calendar invites, inviting external guests, and sharing Drive files — wait for your approval before running. Runs a local server and agent tool on your machine and talks directly to Google (plus Loam's OAuth relay on hosted Loams).",
+    "summary": "Connects one or more Google accounts so agents on your Loam can work with Gmail, Google Calendar, Google Drive, and Google Contacts. Actions that speak for you — sending, replying, or forwarding email, responding to calendar invites, inviting external guests, and sharing Drive files — wait for your approval before running. Runs a local server and agent tool on your machine and talks directly to Google, plus Loam's OAuth relay on hosted Loams.",
     "touches": [
       "Google sign-in and Workspace servers (accounts.google.com, oauth2.googleapis.com, openidconnect.googleapis.com, gmailmcp.googleapis.com, calendarmcp.googleapis.com, drivemcp.googleapis.com, people.googleapis.com, gmail.googleapis.com, and www.googleapis.com) to authenticate, read your profile, and read or update your email, calendars, Drive files, and contacts.",
       "Loam's hosted relay (join.myloam.space) only on hosted Loams configured with a box relay token, to relay OAuth sign-in and token refreshes and report daily request counts per Google service; never contacted on self-hosted Loams.",
@@ -32,7 +32,10 @@
       "When an agent proposes sending an email without an existing draft, the plugin creates a companion draft in Gmail and deletes that draft once the email is sent, cancelled, declined, or expired after seven days."
     ],
     "differences": [],
-    "changed": [],
-    "since": ""
+    "changed": [
+      "No new hosts, files, or permissions are reached compared to version 1.6.0.",
+      "Full-access setup for Google Drive now skips trashed or non-text Drive items when checking read permissions, uses only its temporary check file for copy checks, and distinguishes permanent permission errors from temporary Google outages."
+    ],
+    "since": "1.6.0"
   }
 }
