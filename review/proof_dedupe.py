@@ -31,6 +31,9 @@ import prepare  # noqa: E402
 WATCHED_EXACT = {
     "build.py",
     ".github/workflows/review.yml",
+    ".github/workflows/submit.yml",
+    ".github/workflows/watch.yml",
+    ".github/workflows/_review-submission.yml",
     ".github/workflows/review-tests.yml",
     ".github/workflows/review-proof.yml",
     ".github/workflows/loam-pin.yml",

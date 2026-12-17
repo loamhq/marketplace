@@ -47,13 +47,27 @@ installing.
 
 ## Asking to be listed
 
-Your agent can do it for you: ask it to list your plugin in the marketplace
-(`loam market request <link> --description "…"`). It shows you the listing,
-and gives you a link that opens it here as a new file, filled in. Press
-**Propose new file**, then **Create pull request**. GitHub makes the fork for
-you.
+1. **In your plugin's `PLUGIN.md`**, include `market: true` and a one-sentence
+   `description` (optional: `cover`, `cover_dark`, `author_links`, `homepage`,
+   `readme`). Push your repository publicly and tag a release (`v1.0.0`, which
+   `loam market share <id> <owner>/<repo> --public` does for you).
+2. **Submit your repository link once** — either right from Loam
+   (`loam market submit <owner>/<repo>`) or at
+   [myloam.space/market/submit](https://myloam.space/market/submit). No
+   marketplace pull request or JSON file needed.
+3. **Updates are automatic.** Once listed, pushing a new `v<version>` release
+   tag to your own repository is the whole update. The Market checks listed
+   repositories every 15 minutes (and starts immediately when triggered from
+   Loam or the submit page), runs the exact same automated reviewer on the new
+   commit, and updates the live listing once it passes. If a version does not
+   pass, your previous reviewed version stays live and the feedback is recorded
+   in `status/<owner>/<repo>.json` (shown by `loam market status` and the
+   submit page).
 
-By hand: add one file, `listings/<id>.json`, named by the plugin's id:
+### Listing format (and manual pull requests)
+
+Each listed plugin is stored as `listings/<id>.json` (written automatically on
+submission, or editable by pull request to remove a listing):
 
 ```json
 {

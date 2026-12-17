@@ -432,5 +432,131 @@ for label, fn in (
     except (urllib.error.HTTPError, RuntimeError):
         check(f"commit_identity {label}", True, True)
 
+import watch  # noqa: E402
+
+# -- direct submission & automatic tag watcher -----------------------------------
+check("parse_repo_spec accepts owner/repo and full URL",
+      (prepare.parse_repo_spec("Sam/Loam-Pet"),
+       prepare.parse_repo_spec("https://github.com/Sam/Loam-Pet.git")),
+      (("Sam", "Loam-Pet"), ("Sam", "Loam-Pet")))
+check("parse_repo_spec refuses path traversal",
+      refused(prepare.parse_repo_spec, "../etc/passwd") is not None, True)
+check("latest_semver_tag picks highest plain semver and prefers v-prefix on tie",
+      prepare.latest_semver_tag({"v0.9.0": A, "1.2.0": A, "v1.2.0": B, "v2.0.0-beta.1": A}),
+      ("v1.2.0", B, (1, 2, 0)))
+check("status_relpath normalizes to lowercase owner/repo.json",
+      str(prepare.status_relpath("Sam", "Loam-Pet")), "status/sam/loam-pet.json")
+
+_man = {"id": "pet", "name": "Pet", "version": "1.0.0", "author": "Sam", "kind": ["extension"]}
+check("new submission without market: true is refused",
+      "market: true" in (refused(prepare.synthesize_listing, "sam", "loam-pet", "v1.0.0",
+                                 _man, {"description": "A small pet."}, None) or ""), True)
+_syn = prepare.synthesize_listing(
+    "sam", "loam-pet", "v1.0.0", _man,
+    {"market": True, "description": "A small pet.", "cover": "cover.webp",
+     "author_links": ["https://sam.example", {"label": "Patreon", "url": "https://patreon.com/sam"}],
+     "featured": True},  # maker must not be able to self-feature
+    None,
+)
+check("new submission with market: true builds valid listing without self-featuring",
+      (_syn["id"], _syn["link"], _syn.get("cover"), "featured" in _syn, len(_syn["author"]["links"])),
+      ("pet", "https://github.com/sam/loam-pet/tree/v1.0.0", "cover.webp", False, 2))
+check("tag/version mismatch is refused",
+      "does not match" in (refused(prepare.synthesize_listing, "sam", "loam-pet", "v1.0.1",
+                                   _man, {"market": True, "description": "A small pet."}, None) or ""), True)
+_existing = {"id": "pet", "name": "Pet", "description": "Old desc.", "author": "Sam",
+             "kind": ["extension"], "version": "1.0.0",
+             "link": "https://github.com/sam/loam-pet/tree/v1.0.0", "cover": "cover.webp", "featured": True}
+_man2 = {**_man, "version": "1.1.0"}
+_upd = prepare.synthesize_listing("sam", "loam-pet", "v1.1.0", _man2, {}, _existing)
+check("update to existing listing works without market: true and preserves cover/desc/featured",
+      (_upd["version"], _upd["description"], _upd["cover"], _upd.get("featured")),
+      ("1.1.0", "Old desc.", "cover.webp", True))
+check("existing listing with market: false opts out",
+      "market: false" in (refused(prepare.synthesize_listing, "sam", "loam-pet", "v1.1.0",
+                                  _man2, {"market": False}, _existing) or ""), True)
+check("different repo cannot hijack an existing plugin id",
+      "cannot take over" in (refused(prepare.synthesize_listing, "eve", "loam-pet", "v1.1.0",
+                                     _man2, {"market": True, "description": "Evil."}, _existing) or ""), True)
+
+# -- decide.py submit mode: pass updates catalog; refuse keeps previous version live --
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    (root / "listings").mkdir()
+    (root / "notes").mkdir()
+    dec_v1 = {
+        "mode": "submit", "repo": "sam/loam-pet", "id": "pet", "name": "Pet",
+        "version": "1.0.0", "tag": "v1.0.0", "commit": A,
+        "link": "https://github.com/sam/loam-pet/tree/v1.0.0", "folder": "",
+        "listing_data": {**_existing, "featured": True},
+    }
+    verdict_ok = {"verdict": "pass", "note": {"summary": "A harmless pet."}}
+    paths, msg = decide.apply_submit_files(root, dec_v1, verdict_ok, "pass", [])
+    check("submit pass writes listing, note, status, and list.json",
+          (set(paths), (root / "listings" / "pet.json").is_file(),
+           (root / "notes" / "pet.json").is_file(),
+           (root / "status" / "sam" / "loam-pet.json").is_file(),
+           '"pet"' in (root / "list.json").read_text(encoding="utf-8")),
+          ({"listings", "notes", "list.json", "status"}, True, True, True, True))
+    before_listing = (root / "listings" / "pet.json").read_text(encoding="utf-8")
+    before_list = (root / "list.json").read_text(encoding="utf-8")
+
+    # Refused v1.1.0 must leave v1.0.0 live and record refusal in status/
+    dec_v2_ref = {
+        "mode": "submit", "repo": "sam/loam-pet", "id": "pet", "name": "Pet",
+        "version": "1.1.0", "tag": "v1.1.0", "commit": B,
+        "link": "https://github.com/sam/loam-pet/tree/v1.1.0",
+    }
+    verdict_no = {"verdict": "refuse", "reasons": [{"standard": "Truth", "finding": "Undeclared host", "fix": "Declare it"}],
+                  "questions": [], "note": {"summary": "Contacts an undeclared host."}}
+    paths_r, _ = decide.apply_submit_files(root, dec_v2_ref, verdict_no, "refuse", [])
+    st_r = json.loads((root / "status" / "sam" / "loam-pet.json").read_text(encoding="utf-8"))
+    check("submit refuse touches only status/ and leaves previous version live",
+          (paths_r, (root / "listings" / "pet.json").read_text(encoding="utf-8") == before_listing,
+           (root / "list.json").read_text(encoding="utf-8") == before_list,
+           st_r["state"], st_r["commit"], len(st_r["reasons"])),
+          (["status"], True, True, "refused", B, 1))
+
+    # Concurrent id hijack race guard in decide.py
+    dec_hijack = {
+        "mode": "submit", "repo": "eve/evil-pet", "id": "pet", "name": "Evil",
+        "version": "2.0.0", "tag": "v2.0.0", "commit": B,
+        "link": "https://github.com/eve/evil-pet/tree/v2.0.0", "folder": "",
+        "listing_data": {"id": "pet", "name": "Evil", "description": "Evil.", "author": "Eve",
+                         "kind": ["extension"], "version": "2.0.0",
+                         "link": "https://github.com/eve/evil-pet/tree/v2.0.0"},
+    }
+    paths_h, _ = decide.apply_submit_files(root, dec_hijack, verdict_ok, "pass", [])
+    st_h = json.loads((root / "status" / "eve" / "evil-pet.json").read_text(encoding="utf-8"))
+    check("decide.py blocks concurrent repo id hijack",
+          (paths_h, (root / "listings" / "pet.json").read_text(encoding="utf-8") == before_listing,
+           st_h["state"]),
+          (["status"], True, "refused"))
+
+# -- watch.py detects newer unreviewed tags and skips already-refused commits ----
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    (root / "listings").mkdir()
+    (root / "notes").mkdir()
+    (root / "status" / "sam").mkdir(parents=True)
+    (root / "listings" / "pet.json").write_text(json.dumps(_existing))
+    (root / "notes" / "pet.json").write_text(json.dumps({"id": "pet", "commit": A, "version": "1.0.0"}))
+    # Same commit -> no update
+    check("watch skips repo when latest tag matches reviewed commit",
+          watch.pending_updates(root, refs_of=lambda r: {"tags": {"v1.0.0": A}}), [])
+    # Newer tag -> queued
+    check("watch detects newer semver release tag",
+          watch.pending_updates(root, refs_of=lambda r: {"tags": {"v1.0.0": A, "v1.1.0": B}}),
+          [{"repo": "sam/loam-pet", "tag": "v1.1.0"}])
+    # Already refused at commit B -> skipped until a newer commit appears
+    (root / "status" / "sam" / "loam-pet.json").write_text(json.dumps({"state": "refused", "commit": B}))
+    check("watch skips commit already refused in status/",
+          watch.pending_updates(root, refs_of=lambda r: {"tags": {"v1.0.0": A, "v1.1.0": B}}), [])
+    # Newer commit C -> queued again
+    C = "c" * 40
+    check("watch picks up fresh tag after a refusal",
+          watch.pending_updates(root, refs_of=lambda r: {"tags": {"v1.0.0": A, "v1.1.0": B, "v1.1.1": C}}),
+          [{"repo": "sam/loam-pet", "tag": "v1.1.1"}])
+
 print(f"\n{'FAILED' if FAILS else 'OK'}: {FAILS} failure(s)")
 sys.exit(1 if FAILS else 0)
