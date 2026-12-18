@@ -1,16 +1,16 @@
 {
   "id": "reading",
-  "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.2.0",
-  "commit": "13613b3cbbb7f2906773a5093da5a037f9159a26",
-  "tag": "v1.2.0",
+  "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.2.1",
+  "commit": "0e13aeb6cca0cf2524a760642926e111e806d03c",
+  "tag": "v1.2.1",
   "folder": "",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "reviewed_at": "2026-12-18",
   "model": "gemini-4-argon",
   "standards": "474629cdef56",
   "asset": {
-    "tag": "v1.2.0",
-    "sha256": "d603ecef6fd3f10cb148c3a1f0684ac51ed715e1cfcc5540b18807a8eeb64cdf"
+    "tag": "v1.2.1",
+    "sha256": "1d49bf36a27d8acdf599b474fb88d286180eaf703a163f31a476f6b27cba0822"
   },
   "note": {
     "summary": "Commonplace is a book reader and walking audio player for EPUB and PDF files in your vault. It generates paragraph narration on demand using your Google Gemini or OpenAI key, lets you mark sentences and record spoken or typed notes while listening, and keeps each book's highlights and notes in one Markdown file beside the book.",
@@ -32,8 +32,8 @@
     ],
     "differences": [],
     "changed": [
-      "Nothing widened in what the plugin reaches; Drive mode now records spoken notes with a tap to start and a tap on End note to save (with a Discard option) instead of holding, and the Listen location card now shows the book's title."
+      "Nothing widened in what the plugin reaches; this update refines the Drive mode tile layout with a live recording clock and waveform card, and places elapsed and remaining chapter times under the progress bar on phones."
     ],
-    "since": "1.1.0"
+    "since": "1.2.0"
   }
 }
