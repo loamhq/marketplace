@@ -3,11 +3,11 @@
   "repo": "michaelhejazi/loam-boards",
   "id": "boards",
   "name": "Boards",
-  "version": "0.3.7",
-  "tag": "v0.3.7",
-  "commit": "934718938248fdefe528503b5e526d5bd06d260e",
-  "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.7",
-  "reviewed_at": "2026-12-18T00:37:19Z",
+  "version": "0.3.8",
+  "tag": "v0.3.8",
+  "commit": "b2052333ce591860dfc80afb12b6cadb1b551c5e",
+  "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.8",
+  "reviewed_at": "2026-12-18T00:47:43Z",
   "standards": "474629cdef56",
   "model": "gemini-4-argon",
   "note": {
@@ -20,25 +20,25 @@
       "Your agents' persona instructions, adding a short note about where active boards live and how card items are formatted"
     ],
     "may_change": [
-      "Adds a Board button to the desktop side rail and phone top bar that opens the shared Chat board overlay, plus an optional Board button and panel in conversation headers",
+      "Adds a Board button to the desktop side rail and phone top bar that opens the shared Board overlay, plus an optional Thread board button and panel in conversation headers",
       "Opens a new conversation composer draft pre-filled with a quoted card when you choose Start a thread from a card's menu",
-      "Adds Chat board and Thread boards switches under Settings, Plugins, Boards",
+      "Adds Board and Thread boards switches under Settings, Plugins, Boards",
       "Formats board Markdown files in the Files viewer so frontmatter and inline HTML metadata comments stay hidden while editing",
       "Creates and updates Chat board.md and per-conversation board Markdown files in your vault when used, and removes items after their expiry date (plus dated lines older than 14 days on a general thread board)",
       "Stores unsaved board edits temporarily in browser session storage so concurrent edits can be recovered"
     ],
     "worth_knowing": [
       "Requires Loam 0.2.35 or later.",
-      "On new installs, Chat board starts on and Thread boards starts off; turning either switch off hides its buttons and stops its agent instructions while leaving existing board files untouched.",
-      "While a thread board is mounted or the Chat board is open in a visible tab, the browser polls your server every 2.5 seconds for updates from agents or other tabs.",
+      "On new installs, Board starts on and Thread boards starts off; turning either switch off hides its buttons and stops its agent instructions while leaving existing board files untouched.",
+      "While a thread board is mounted or the shared Board is open in a visible tab, the browser polls your server every 2.5 seconds for updates from agents or other tabs.",
       "If you have a conversation with the id general, the daily schedule removes lines starting with a YYYY-MM-DD date after 14 days unless they carry an explicit expiry date or match a saved SHA-256 digest in keep-dated-lines.json inside the plugin's data folder."
     ],
     "differences": [],
     "changed": [
-      "Nothing widened in what the plugin reaches since 0.3.6.",
-      "Resizes and arranges the screenshot gallery in the README without changing any runtime code."
+      "Nothing widened in what the plugin reaches since 0.3.7.",
+      "Renames the shared board label and title from Chat board to Board across buttons, overlays, card attributions, new board headings, and Settings (while keeping its vault file at Boards/Chat board.md), and titles per-conversation panels Thread board."
     ],
-    "since": "0.3.6"
+    "since": "0.3.7"
   },
-  "run_url": "https://github.com/loamhq/marketplace/actions/runs/50193803597"
+  "run_url": "https://github.com/loamhq/marketplace/actions/runs/50195367576"
 }
