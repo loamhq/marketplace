@@ -45,15 +45,15 @@
       "kind": [
         "extension"
       ],
-      "version": "0.3.6",
-      "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.6",
+      "version": "0.3.7",
+      "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.7",
       "cover": "cover.webp",
       "asset": {
-        "tag": "v0.3.6",
-        "sha256": "c2e831f4a80e573029e6a735628ff1fcf3db1bc21f9e0ff3429fc417e8099076"
+        "tag": "v0.3.7",
+        "sha256": "9e1fd82dc05a8464499284079488dcf34682c7711a9d1ecbb9637429dc3bc41f"
       },
       "review": {
-        "commit": "45d02d7d8bddf1ad8573b7cb93329a977d62b1d0",
+        "commit": "934718938248fdefe528503b5e526d5bd06d260e",
         "note": {
           "summary": "Boards gives you a shared card board across Chats and optional per-conversation boards where you and your agents can jot notes and checkable tasks, with an action to start a new conversation quoting any card. Every board is stored as a Markdown file in your vault, and a scheduled Python script on your server removes expired items. Nothing leaves your server.",
           "touches": [
@@ -78,14 +78,14 @@
             "If you have a conversation with the id general, the daily schedule removes lines starting with a YYYY-MM-DD date after 14 days unless they carry an explicit expiry date or match a saved SHA-256 digest in keep-dated-lines.json inside the plugin's data folder."
           ],
           "changed": [
-            "Nothing widened in what the plugin reaches since 0.3.5.",
-            "Updates screenshots, the listing description, and the README and plugin guide, and moves version history into a changelog file without changing any runtime code."
+            "Nothing widened in what the plugin reaches since 0.3.6.",
+            "Resizes and rearranges the screenshot gallery in the README without changing any runtime code."
           ],
-          "since": "0.3.5"
+          "since": "0.3.6"
         },
         "folder": "",
-        "version": "0.3.6",
-        "reviewed_at": "2026-12-17"
+        "version": "0.3.7",
+        "reviewed_at": "2026-12-18"
       }
     },
     {

@@ -3,11 +3,11 @@
   "repo": "michaelhejazi/loam-boards",
   "id": "boards",
   "name": "Boards",
-  "version": "0.3.6",
-  "tag": "v0.3.6",
-  "commit": "45d02d7d8bddf1ad8573b7cb93329a977d62b1d0",
-  "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.6",
-  "reviewed_at": "2026-12-17T22:55:01Z",
+  "version": "0.3.7",
+  "tag": "v0.3.7",
+  "commit": "934718938248fdefe528503b5e526d5bd06d260e",
+  "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.7",
+  "reviewed_at": "2026-12-18T00:37:05Z",
   "standards": "474629cdef56",
   "model": "gemini-4-argon",
   "note": {
@@ -35,10 +35,10 @@
     ],
     "differences": [],
     "changed": [
-      "Nothing widened in what the plugin reaches since 0.3.5.",
-      "Updates screenshots, the listing description, and the README and plugin guide, and moves version history into a changelog file without changing any runtime code."
+      "Nothing widened in what the plugin reaches since 0.3.6.",
+      "Resizes and rearranges the screenshot gallery in the README without changing any runtime code."
     ],
-    "since": "0.3.5"
+    "since": "0.3.6"
   },
-  "run_url": "https://github.com/loamhq/marketplace/actions/runs/50177566772"
+  "run_url": "https://github.com/loamhq/marketplace/actions/runs/50193797081"
 }
