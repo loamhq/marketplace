@@ -1,16 +1,16 @@
 {
   "id": "reading",
-  "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.0.7",
-  "commit": "dbd9d5f6e88ae2653cc07a61d43c95ac5c7f6e1a",
-  "tag": "v1.0.7",
+  "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.1.0",
+  "commit": "91434f516d5164e935f10af8384a46a73cb8079c",
+  "tag": "v1.1.0",
   "folder": "",
-  "version": "1.0.7",
+  "version": "1.1.0",
   "reviewed_at": "2026-12-18",
   "model": "gemini-4-argon",
   "standards": "474629cdef56",
   "asset": {
-    "tag": "v1.0.7",
-    "sha256": "6575c7445b77f2cd1af37f2644d21265a954b902c5a5b69998c019ce1fbe3cac"
+    "tag": "v1.1.0",
+    "sha256": "64872322f6f691f0c853e6687cdfa020f3eadb5e7c54036ffa6b725013942c6d"
   },
   "note": {
     "summary": "Commonplace is a book reader and walking audio player for EPUB and PDF files in your vault. It generates paragraph narration on demand using your Google Gemini or OpenAI key, lets you mark sentences and record spoken or typed notes while listening, and keeps each book's highlights and notes in one Markdown file beside the book.",
@@ -22,7 +22,7 @@
       "Integrates over loopback with the optional Dictation and reMarkable plugins when they are installed and enabled."
     ],
     "may_change": [
-      "Adds the Commonplace app icon, a Continue reading app shortcut, a mobile share target for EPUB and PDF files, a loopback library service, and reading tools and prompt guidance for the persona and engineer agents.",
+      "Adds the Commonplace app icon, a mobile share target for EPUB and PDF files, a loopback library service, and reading tools and prompt guidance for the persona and engineer agents.",
       "Creates and updates one Markdown note per book (<Title> — notes.md) in your library folder whenever you add or edit marks and notes, and saves uploaded or shared books into that folder.",
       "Stores library metadata, reading positions, marks, voice preference, and cached visual descriptions in Loam's plugin data folder, plus parsed book maps, covers, extracted figures, and 48-hour cached MP3 clips in private plugin storage."
     ],
@@ -32,8 +32,8 @@
     ],
     "differences": [],
     "changed": [
-      "Nothing widened in what the plugin reaches; updates voice-note tests to match Dictation 1.3 settings."
+      "Nothing widened in what the plugin reaches; adds Drive mode with oversized remote-style player buttons, a Jump to chapter and section picker with a ten-second jump-back option, and larger mobile Mark and Note controls."
     ],
-    "since": "1.0.6"
+    "since": "1.0.7"
   }
 }
