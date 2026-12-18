@@ -7,7 +7,7 @@
   "tag": "v0.3.7",
   "commit": "934718938248fdefe528503b5e526d5bd06d260e",
   "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.7",
-  "reviewed_at": "2026-12-18T00:37:05Z",
+  "reviewed_at": "2026-12-18T00:37:19Z",
   "standards": "474629cdef56",
   "model": "gemini-4-argon",
   "note": {
@@ -36,9 +36,9 @@
     "differences": [],
     "changed": [
       "Nothing widened in what the plugin reaches since 0.3.6.",
-      "Resizes and rearranges the screenshot gallery in the README without changing any runtime code."
+      "Resizes and arranges the screenshot gallery in the README without changing any runtime code."
     ],
     "since": "0.3.6"
   },
-  "run_url": "https://github.com/loamhq/marketplace/actions/runs/50193797081"
+  "run_url": "https://github.com/loamhq/marketplace/actions/runs/50193803597"
 }

@@ -38,7 +38,7 @@
     "differences": [],
     "changed": [
       "Nothing widened in what the plugin reaches since 0.3.6.",
-      "Resizes and rearranges the screenshot gallery in the README without changing any runtime code."
+      "Resizes and arranges the screenshot gallery in the README without changing any runtime code."
     ],
     "since": "0.3.6"
   }
