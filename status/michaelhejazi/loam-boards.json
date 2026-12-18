@@ -3,11 +3,11 @@
   "repo": "michaelhejazi/loam-boards",
   "id": "boards",
   "name": "Boards",
-  "version": "0.3.8",
-  "tag": "v0.3.8",
-  "commit": "b2052333ce591860dfc80afb12b6cadb1b551c5e",
-  "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.8",
-  "reviewed_at": "2026-12-18T00:47:43Z",
+  "version": "0.3.9",
+  "tag": "v0.3.9",
+  "commit": "af1cf4c52b7a7aa8cece1bdd99144adefcccebc9",
+  "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.9",
+  "reviewed_at": "2026-12-18T12:33:28Z",
   "standards": "474629cdef56",
   "model": "gemini-4-argon",
   "note": {
@@ -35,10 +35,10 @@
     ],
     "differences": [],
     "changed": [
-      "Nothing widened in what the plugin reaches since 0.3.7.",
-      "Renames the shared board label and title from Chat board to Board across buttons, overlays, card attributions, new board headings, and Settings (while keeping its vault file at Boards/Chat board.md), and titles per-conversation panels Thread board."
+      "Nothing widened in what the plugin reaches since 0.3.8.",
+      "Aligns a card's New tag on the same line as its author and date on phone screens, and updates the plugin guide's technical details."
     ],
-    "since": "0.3.7"
+    "since": "0.3.8"
   },
-  "run_url": "https://github.com/loamhq/marketplace/actions/runs/50195367576"
+  "run_url": "https://github.com/loamhq/marketplace/actions/runs/50295938003"
 }

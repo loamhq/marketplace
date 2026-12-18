@@ -1,16 +1,16 @@
 {
   "id": "boards",
-  "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.8",
-  "commit": "b2052333ce591860dfc80afb12b6cadb1b551c5e",
-  "tag": "v0.3.8",
+  "link": "https://github.com/michaelhejazi/loam-boards/tree/v0.3.9",
+  "commit": "af1cf4c52b7a7aa8cece1bdd99144adefcccebc9",
+  "tag": "v0.3.9",
   "folder": "",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "reviewed_at": "2026-12-18",
   "model": "gemini-4-argon",
   "standards": "474629cdef56",
   "asset": {
-    "tag": "v0.3.8",
-    "sha256": "6847b5d197c8454265944b2b7f56918168e8bea674778be3fecd19b4acd8679d"
+    "tag": "v0.3.9",
+    "sha256": "0d3cd01db63c7feb34f748cd33c50bb2eb4098f1eef98521ee4ba17d7cc49a08"
   },
   "note": {
     "summary": "Boards gives you a shared card board across Chats and optional per-conversation boards where you and your agents can jot notes and checkable tasks, with an action to start a new conversation quoting any card. Every board is stored as a Markdown file in your vault, and a scheduled Python script on your server removes expired items. Nothing leaves your server.",
@@ -37,9 +37,9 @@
     ],
     "differences": [],
     "changed": [
-      "Nothing widened in what the plugin reaches since 0.3.7.",
-      "Renames the shared board label and title from Chat board to Board across buttons, overlays, card attributions, new board headings, and Settings (while keeping its vault file at Boards/Chat board.md), and titles per-conversation panels Thread board."
+      "Nothing widened in what the plugin reaches since 0.3.8.",
+      "Aligns a card's New tag on the same line as its author and date on phone screens, and updates the plugin guide's technical details."
     ],
-    "since": "0.3.7"
+    "since": "0.3.8"
   }
 }
