@@ -3,11 +3,11 @@
   "repo": "michaelhejazi/loam-commonplace",
   "id": "reading",
   "name": "Commonplace",
-  "version": "1.1.0",
-  "tag": "v1.1.0",
-  "commit": "91434f516d5164e935f10af8384a46a73cb8079c",
-  "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.1.0",
-  "reviewed_at": "2026-12-18T20:20:54Z",
+  "version": "1.2.0",
+  "tag": "v1.2.0",
+  "commit": "13613b3cbbb7f2906773a5093da5a037f9159a26",
+  "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.2.0",
+  "reviewed_at": "2026-12-18T20:38:03Z",
   "standards": "474629cdef56",
   "model": "gemini-4-argon",
   "note": {
@@ -30,9 +30,9 @@
     ],
     "differences": [],
     "changed": [
-      "Nothing widened in what the plugin reaches; adds Drive mode with oversized remote-style player buttons, a Jump to chapter and section picker with a ten-second jump-back option, and larger mobile Mark and Note controls."
+      "Nothing widened in what the plugin reaches; Drive mode now records spoken notes with a tap to start and a tap on End note to save (with a Discard option) instead of holding, and the Listen location card now shows the book's title."
     ],
-    "since": "1.0.7"
+    "since": "1.1.0"
   },
-  "run_url": "https://github.com/loamhq/marketplace/actions/runs/50380343249"
+  "run_url": "https://github.com/loamhq/marketplace/actions/runs/50383343360"
 }

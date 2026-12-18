@@ -1,16 +1,16 @@
 {
   "id": "reading",
-  "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.1.0",
-  "commit": "91434f516d5164e935f10af8384a46a73cb8079c",
-  "tag": "v1.1.0",
+  "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.2.0",
+  "commit": "13613b3cbbb7f2906773a5093da5a037f9159a26",
+  "tag": "v1.2.0",
   "folder": "",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "reviewed_at": "2026-12-18",
   "model": "gemini-4-argon",
   "standards": "474629cdef56",
   "asset": {
-    "tag": "v1.1.0",
-    "sha256": "64872322f6f691f0c853e6687cdfa020f3eadb5e7c54036ffa6b725013942c6d"
+    "tag": "v1.2.0",
+    "sha256": "d603ecef6fd3f10cb148c3a1f0684ac51ed715e1cfcc5540b18807a8eeb64cdf"
   },
   "note": {
     "summary": "Commonplace is a book reader and walking audio player for EPUB and PDF files in your vault. It generates paragraph narration on demand using your Google Gemini or OpenAI key, lets you mark sentences and record spoken or typed notes while listening, and keeps each book's highlights and notes in one Markdown file beside the book.",
@@ -32,8 +32,8 @@
     ],
     "differences": [],
     "changed": [
-      "Nothing widened in what the plugin reaches; adds Drive mode with oversized remote-style player buttons, a Jump to chapter and section picker with a ten-second jump-back option, and larger mobile Mark and Note controls."
+      "Nothing widened in what the plugin reaches; Drive mode now records spoken notes with a tap to start and a tap on End note to save (with a Discard option) instead of holding, and the Listen location card now shows the book's title."
     ],
-    "since": "1.0.7"
+    "since": "1.1.0"
   }
 }
