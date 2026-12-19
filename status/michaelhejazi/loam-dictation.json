@@ -1,0 +1,45 @@
+{
+  "state": "listed",
+  "repo": "michaelhejazi/loam-dictation",
+  "id": "dictation",
+  "name": "Dictation",
+  "version": "1.4.1",
+  "tag": "v1.4.1",
+  "commit": "17b097886568ceed67940e9310faf672aa8e64de",
+  "link": "https://github.com/michaelhejazi/loam-dictation/tree/v1.4.1",
+  "reviewed_at": "2026-12-19T11:28:23Z",
+  "standards": "474629cdef56",
+  "model": "gemini-4-argon",
+  "note": {
+    "summary": "Dictation adds a microphone button to the composer, full-screen editor, and file editor, plus a Talk app shortcut so you can speak instead of typing. It records your take and sends it through its own plugin server to Google Gemini or OpenAI to transcribe in your chosen style, or uses your browser's built-in live speech recognition when no server key is set.",
+    "touches": [
+      "Your microphone in the browser while you are recording a take",
+      "generativelanguage.googleapis.com from the plugin's server when a Google Gemini key is configured, sending recorded audio, custom vocabulary terms, your chosen style prompt, and (on verbatim fallback) your browser's language tag",
+      "api.openai.com from the plugin's server when an OpenAI key is configured and no Google key is present, sending recorded audio, custom vocabulary terms, and (for Clean and Rewrite styles) the raw transcript for text cleanup",
+      "Your browser's built-in speech recognition service when you choose As you speak mode or when no server API key is configured",
+      "Your conversations and agent list (the active agent's name, thread title, and capitalized words from the last 8 messages to bias spelling; your active agents and threads to populate and launch the Talk shortcut target; and your owner and agent names when creating a terms note), plus Dictation terms.md in your vault's system folder",
+      "Runs a local Node server on your Loam host that holds the Google Gemini and OpenAI API keys, reads your dictation terms note, and stores a small cleanup timing and dismissal record in the plugin's private state folder"
+    ],
+    "may_change": [
+      "Adds a microphone button and an inline recording bar to the composer, full-screen editor, and file editor, and inserts transcribed words at your cursor",
+      "Adds a Talk web app shortcut and a Talk target section under Settings › Shortcuts, syncing your chosen shortcut destination across devices in the plugin's state and opening a thread, daily note, or new note when launched",
+      "Adds a Dictation preferences section in Settings, saves recording preferences in this browser's device settings, and saves a Gemini key tip dismissal across devices",
+      "Can create and open Dictation terms.md in your vault's system folder in Files when you press Create terms note in Dictation settings",
+      "Writes flash-health.json in the plugin's private server state folder with the active provider, a key hash, model name, miss count, cooldown timestamp, last fallback reason, and slow-key notice dismissal flag",
+      "Adds an optional key setup sheet that can verify and save a Google Gemini API key to your Loam Connections settings when you paste one in"
+    ],
+    "worth_knowing": [
+      "It only inserts words into your draft at the cursor; it never sends a message or saves an existing file on its own.",
+      "It checks for a Google Gemini key first, then an OpenAI key, and falls back to browser speech recognition if neither key is provided.",
+      "With Google, Record first runs a single Gemini Flash pass with storage disabled and falls back to Gemini verbatim transcription if Flash times out, errors, prints working notes, or replies like a chatbot; after one slow or failed Flash take it runs verbatim in parallel, and after repeated misses it cools down Flash for 15, 30, then 60 minutes.",
+      "With OpenAI, As I said it returns the raw transcript directly, while Clean and Rewrite run a second text cleanup request with storage disabled behind a local check that rejects invented proper nouns, large word-count shifts, or chatbot replies, using the same cooldown after repeated slow or refused requests.",
+      "If launching from the Talk app shortcut cannot open the microphone right away without a tap in your browser, it opens your chosen destination and shows a one-tap prompt to start recording."
+    ],
+    "differences": [],
+    "changed": [
+      "Nothing widened in what the plugin reaches; tightens the local reply filter on one-pass audio transcription so model working notes or timestamped quotes trigger the verbatim transcription fallback instead of landing in your draft."
+    ],
+    "since": "1.4.0"
+  },
+  "run_url": "https://github.com/loamhq/marketplace/actions/runs/50481673286"
+}
