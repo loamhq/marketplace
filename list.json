@@ -461,6 +461,45 @@
       }
     },
     {
+      "id": "quick-capture",
+      "name": "Quick Capture",
+      "description": "Save a thought or photo from your phone or desktop, even if the connection drops.",
+      "author": "Loam community",
+      "kind": [
+        "app"
+      ],
+      "version": "0.1.2",
+      "link": "https://github.com/kpasargad/loam-quick-capture/tree/v0.1.2",
+      "asset": {
+        "tag": "v0.1.2",
+        "sha256": "aa4f6adff643358b37be052c733b6d9d46586a78a9ce8e057a2927acbad23044"
+      },
+      "review": {
+        "commit": "15a56e14c8949aaba605c49defbc8905f9831260",
+        "note": {
+          "summary": "Quick Capture provides a dedicated page, shortcut, and share target for saving short notes and photos to a private inbox on your Loam server. If your device is offline, it holds captures in your browser and sends them once Loam is reachable again. It makes no external network connections and does not read your conversations or shared memory.",
+          "touches": [
+            "Runs a local Python web server on your Loam server to serve the Capture app and receive notes and images.",
+            "Reads and writes a private SQLite database and temporary upload files inside the plugin's private storage folder on your server.",
+            "Makes no outbound network requests and does not read or write your conversations or shared memory."
+          ],
+          "may_change": [
+            "Adds Quick Capture under Apps, an app icon shortcut named Capture, and a share target for text, links, and images.",
+            "Registers a service worker and stores unsent captures in your browser's local database for offline use and retry.",
+            "Creates and updates an inbox database in the plugin's private folder on your server."
+          ],
+          "worth_knowing": [
+            "Saved items in the inbox can be viewed in reverse chronological order, and this version does not include a way to edit or delete saved captures from the page.",
+            "Each capture accepts up to 4,000 characters of text and up to 10 images in JPEG, PNG, WebP, GIF, or AVIF format; larger images are resized to JPEG in the browser before upload.",
+            "Sharing from another app requires a live connection to your Loam server, whereas typing or adding images directly on the Capture page works offline after you have opened it once online."
+          ]
+        },
+        "folder": "",
+        "version": "0.1.2",
+        "reviewed_at": "2026-12-25"
+      }
+    },
+    {
       "id": "read-aloud",
       "name": "Read aloud",
       "description": "Listen to your agents instead of reading them, each in a voice of its own.",

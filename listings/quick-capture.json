@@ -1,0 +1,11 @@
+{
+  "id": "quick-capture",
+  "name": "Quick Capture",
+  "description": "Save a thought or photo from your phone or desktop, even if the connection drops.",
+  "author": "Loam community",
+  "kind": [
+    "app"
+  ],
+  "version": "0.1.2",
+  "link": "https://github.com/kpasargad/loam-quick-capture/tree/v0.1.2"
+}
