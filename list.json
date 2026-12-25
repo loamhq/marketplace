@@ -385,6 +385,45 @@
       }
     },
     {
+      "id": "bidi-text",
+      "name": "Persian text direction",
+      "description": "Every paragraph takes its direction from its own words, like a chat app, so Persian reads right to left and English left to right in the same message.",
+      "author": "Loam community",
+      "kind": [
+        "extension"
+      ],
+      "version": "1.3.3",
+      "link": "https://github.com/kpasargad/loam-persian-text-direction/tree/v1.3.3",
+      "asset": {
+        "tag": "v1.3.3",
+        "sha256": "3cedc51d22adc6bc9582d7101dbd1f0fc24f76aca351f8e17128b96cc5860ed3"
+      },
+      "review": {
+        "commit": "7f2469eada8cf43f295c43379c9da62adf91562f",
+        "note": {
+          "summary": "Sets right-to-left or left-to-right alignment on each paragraph, list, table cell, and composer line based on the script of most of its words, and draws Arabic-script letters in a bundled Vazirmatn font. It runs only in your browser page, stores nothing, and makes no network requests.",
+          "touches": [
+            "Runs browser code that inspects rendered message text, file previews, and the message box on the page to choose text direction.",
+            "Contacts no external hosts, reads no stored conversations or shared memory, and runs no server code."
+          ],
+          "may_change": [
+            "Adds direction attributes and alignment styling to paragraphs, lists, headings, quotes, table cells, and composer lines.",
+            "Draws Persian and other Arabic-script characters using a bundled Vazirmatn font while keeping the theme font for Latin text."
+          ],
+          "worth_knowing": [
+            "Direction detection checks general right-to-left Unicode ranges, so Arabic and Hebrew text will also align right to left alongside Persian.",
+            "Code blocks and inline code stay left to right, and turning the plugin off removes its font faces and direction markers immediately."
+          ],
+          "differences": [
+            "The plugin also loads a bundled Vazirmatn font for Persian and other Arabic-script letters, which its description and guide do not mention."
+          ]
+        },
+        "folder": "",
+        "version": "1.3.3",
+        "reviewed_at": "2026-12-25"
+      }
+    },
+    {
       "id": "read-aloud",
       "name": "Read aloud",
       "description": "Listen to your agents instead of reading them, each in a voice of its own.",

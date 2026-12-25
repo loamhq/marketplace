@@ -1,0 +1,11 @@
+{
+  "id": "bidi-text",
+  "name": "Persian text direction",
+  "description": "Every paragraph takes its direction from its own words, like a chat app, so Persian reads right to left and English left to right in the same message.",
+  "author": "Loam community",
+  "kind": [
+    "extension"
+  ],
+  "version": "1.3.3",
+  "link": "https://github.com/kpasargad/loam-persian-text-direction/tree/v1.3.3"
+}
