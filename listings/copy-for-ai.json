@@ -1,0 +1,11 @@
+{
+  "id": "copy-for-ai",
+  "name": "Copy for AI",
+  "description": "Copy a Markdown or CSV file from Files without sending it.",
+  "author": "Loam community",
+  "kind": [
+    "extension"
+  ],
+  "version": "0.1.2",
+  "link": "https://github.com/kpasargad/loam-copy-for-ai/tree/v0.1.2"
+}

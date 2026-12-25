@@ -1,0 +1,34 @@
+{
+  "id": "copy-for-ai",
+  "link": "https://github.com/kpasargad/loam-copy-for-ai/tree/v0.1.2",
+  "commit": "f5fd705e80f7454479cd676e60c23e573327db73",
+  "tag": "v0.1.2",
+  "folder": "",
+  "version": "0.1.2",
+  "reviewed_at": "2026-12-25",
+  "model": "gemini-4-argon",
+  "standards": "474629cdef56",
+  "asset": {
+    "tag": "v0.1.2",
+    "sha256": "672c138ed2d4339b39ab136c5309c6a4eec5acf785e36d8a39a3fd7c79e42ac4"
+  },
+  "note": {
+    "summary": "Adds buttons in Files to copy a Markdown or CSV file to your clipboard as plain text, with optional file details. It runs only in your browser and sends nothing over the network.",
+    "touches": [
+      "Reads the text and file details of the Markdown or CSV file you choose to copy in Files.",
+      "Writes the formatted plain text to your browser clipboard.",
+      "Makes no network requests, reads no conversations or shared memory, and runs no code on your server."
+    ],
+    "may_change": [
+      "Adds Copy for AI and Copy options buttons to the action bar when viewing a Markdown or CSV file in Files.",
+      "Appends a status message element and, when opened, an options dialog to the page until the plugin is turned off."
+    ],
+    "worth_knowing": [
+      "By default it copies only the file name and file text; path, last modified date, local file link, and Markdown image references are added only when you select them in Copy options.",
+      "Image references are extracted as text paths or links from Markdown syntax without fetching the images."
+    ],
+    "differences": [],
+    "changed": [],
+    "since": ""
+  }
+}
