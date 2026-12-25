@@ -1,12 +1,12 @@
 {
   "id": "remarkable",
   "name": "reMarkable",
-  "description": "Pair your reMarkable with Loam: sync highlights and handwriting into your vault, send typeset EPUBs, and give agents full access to the tablet.",
+  "description": "Connect your reMarkable tablet to Loam: sync highlights and handwriting to your vault, typeset EPUBs, and give your agents full access.",
   "author": "Michael Hejazi",
   "kind": [
     "extension"
   ],
-  "version": "1.0.6",
-  "link": "https://github.com/michaelhejazi/loam-remarkable/tree/v1.0.6",
+  "version": "1.0.7",
+  "link": "https://github.com/michaelhejazi/loam-remarkable/tree/v1.0.7",
   "cover": "cover.webp"
 }

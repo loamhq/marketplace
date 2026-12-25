@@ -434,20 +434,20 @@
     {
       "id": "remarkable",
       "name": "reMarkable",
-      "description": "Pair your reMarkable with Loam: sync highlights and handwriting into your vault, send typeset EPUBs, and give agents full access to the tablet.",
+      "description": "Connect your reMarkable tablet to Loam: sync highlights and handwriting to your vault, typeset EPUBs, and give your agents full access.",
       "author": "Michael Hejazi",
       "kind": [
         "extension"
       ],
-      "version": "1.0.6",
-      "link": "https://github.com/michaelhejazi/loam-remarkable/tree/v1.0.6",
+      "version": "1.0.7",
+      "link": "https://github.com/michaelhejazi/loam-remarkable/tree/v1.0.7",
       "cover": "cover.webp",
       "asset": {
-        "tag": "v1.0.6",
-        "sha256": "b1c7ab579e9fff2394799ac13d0626393591ce6f7e6950a52f34664a9200d10e"
+        "tag": "v1.0.7",
+        "sha256": "9a74727a8ff24c02c28a775cc02ecc4b699f5b742f2268915ed4391f90d3edcd"
       },
       "review": {
-        "commit": "5072b1d044c039525be79a0ba45c5db77d3b0ae8",
+        "commit": "291a81c1e8e70131a0c06aa2b52f9b4278188e71",
         "note": {
           "summary": "Connects your reMarkable tablet to Loam to sync highlights, typed text, and handwritten notes into your vault, typeset and upload EPUBs or PDFs, and let agents browse, read, export, and organize files on the tablet. It runs a local sync server, a 3-minute background check, agent tools, and a loopback service for other plugins.",
           "touches": [
@@ -470,15 +470,13 @@
           ],
           "changed": [
             "Nothing widened in what the plugin reaches.",
-            "Splits vertically scrolled notebook and inserted pages into screen-sized PNG slices so full scrolled pages are rendered, exported, and transcribed without clipping strokes below the first screen.",
-            "Adds retry handling and error reporting for handwriting transcription and avoids caching empty or failed vision responses.",
-            "Clears stale reading-place notifications after a newer reading place is pushed to the tablet and reports the effective tablet page to connected plugins."
+            "Refines EPUB typesetting so CSS border resets do not turn body paragraphs into callout boxes, multi-part chapter headings stack cleanly, co-authors stay grouped on title pages, and half-title pages, hanging-indent blockquotes, and footnote rules format properly."
           ],
-          "since": "1.0.4"
+          "since": "1.0.6"
         },
         "folder": "",
-        "version": "1.0.6",
-        "reviewed_at": "2026-12-12"
+        "version": "1.0.7",
+        "reviewed_at": "2026-12-25"
       }
     },
     {
