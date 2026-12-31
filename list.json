@@ -555,17 +555,17 @@
       "kind": [
         "extension"
       ],
-      "version": "1.0.7",
-      "link": "https://github.com/michaelhejazi/loam-remarkable/tree/v1.0.7",
+      "version": "1.1.2",
+      "link": "https://github.com/michaelhejazi/loam-remarkable/tree/v1.1.2",
       "cover": "cover.webp",
       "asset": {
-        "tag": "v1.0.7",
-        "sha256": "9a74727a8ff24c02c28a775cc02ecc4b699f5b742f2268915ed4391f90d3edcd"
+        "tag": "v1.1.2",
+        "sha256": "84cc07d30a853ff3881b6f029f4f582cc1753c962741623d32433b6c172df569"
       },
       "review": {
-        "commit": "291a81c1e8e70131a0c06aa2b52f9b4278188e71",
+        "commit": "1667d10964af5aec6ea4298b39db56bda5b758ef",
         "note": {
-          "summary": "Connects your reMarkable tablet to Loam to sync highlights, typed text, and handwritten notes into your vault, typeset and upload EPUBs or PDFs, and let agents browse, read, export, and organize files on the tablet. It runs a local sync server, a 3-minute background check, agent tools, and a loopback service for other plugins.",
+          "summary": "Connects your reMarkable tablets to Loam to sync highlights, typed text, and handwritten notes into your vault, typeset and upload EPUBs or PDFs, and let agents browse, read, export, and organize files on your devices. It runs a local sync server, a 3-minute background check, agent tools, and a loopback service for other plugins.",
           "touches": [
             "Contacts webapp-prod.cloud.remarkable.engineering to exchange your one-time pairing code for a device token and refresh session tokens.",
             "Contacts internal.cloud.remarkable.com to check your account root hash, download document metadata and stroke files, upload PDFs and EPUBs, manage folders and tags, and update reading position.",
@@ -574,25 +574,26 @@
             "Runs a Python server, a scheduled polling script every 3 minutes, Typst typesetting subprocesses, and an agent tool server on your machine, storing pairing tokens and cached blobs in its private plugin folder."
           ],
           "may_change": [
-            "Adds a reMarkable section under Settings where you pair your tablet, pick vault folders, and toggle which tablet folders or documents sync into your vault.",
+            "Adds a reMarkable section under Settings where you pair your account, choose your tablet models and text sizes, pick vault folders, and toggle which tablet folders or documents sync into your vault.",
             "Creates and updates Markdown notes and handwriting PNG attachments in your configured vault folders (defaulting to reMarkable/Documents, reMarkable/Notebooks, and Attachments/remarkable) for items tagged loam or switched on.",
-            "Uploads typeset PDFs or EPUBs, creates, renames, moves, tags, stars, or trashes documents and folders, and updates reading position on your reMarkable tablet when requested by you, an agent, or a connected plugin."
+            "Uploads typeset PDFs or EPUBs, creates, renames, moves, tags, stars, or trashes documents and folders, and updates reading position on your reMarkable cloud library when requested by you, an agent, or a connected plugin."
           ],
           "worth_knowing": [
             "Uses reMarkable's unofficial cloud sync protocol directly; if reMarkable changes its protocol, syncing pauses with a status notice until the plugin is updated.",
-            "Agents can read any document or notebook on the paired tablet even if it is not opted into automatic vault sync, while deleting any item that Loam did not upload requires you to explicitly approve it.",
+            "Agents can read any document or notebook on the paired account even if it is not opted into automatic vault sync, while deleting any item that Loam did not upload requires your explicit approval.",
             "Deleting a document on your tablet never deletes its synced Markdown note in your vault; the plugin appends a removed notice to the note instead.",
             "EPUB typesetting runs Typst inside a memory-capped user scope when systemd is available so a very large book fails cleanly instead of crashing the plugin server."
           ],
           "changed": [
             "Nothing widened in what the plugin reaches.",
-            "Refines EPUB typesetting so CSS border resets do not turn body paragraphs into callout boxes, multi-part chapter headings stack cleanly, co-authors stay grouped on title pages, and half-title pages, hanging-indent blockquotes, and footnote rules format properly."
+            "Adds support for reMarkable Paper Pro Move (7.3-inch screen), per-tablet text size choices, and managing multiple tablets at once with separate screen-sized EPUB copies, per-tablet folders, and shared reading positions.",
+            "Joins multi-line and cross-page highlights into a single highlight for tracked books with a paragraph map, and improves EPUB typesetting for MathML equations, SVG and multi-image figures, narrow-screen tables, and Typst PDF link-tagging retries."
           ],
-          "since": "1.0.6"
+          "since": "1.0.7"
         },
         "folder": "",
-        "version": "1.0.7",
-        "reviewed_at": "2026-12-25"
+        "version": "1.1.2",
+        "reviewed_at": "2026-12-31"
       }
     },
     {
