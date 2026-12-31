@@ -1,16 +1,16 @@
 {
   "id": "reading",
-  "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.2.2",
-  "commit": "156a8f8cfd0a5db4e909497342af7b4bb46d1bc7",
-  "tag": "v1.2.2",
+  "link": "https://github.com/michaelhejazi/loam-commonplace/tree/v1.3.1",
+  "commit": "7927fc692a554922b4f6f77ce49d0196ca6fe8fb",
+  "tag": "v1.3.1",
   "folder": "",
-  "version": "1.2.2",
-  "reviewed_at": "2026-12-30",
+  "version": "1.3.1",
+  "reviewed_at": "2026-12-31",
   "model": "gemini-4-argon",
   "standards": "474629cdef56",
   "asset": {
-    "tag": "v1.2.2",
-    "sha256": "c18fca5c4a72257cab512e8438913af6a24d1335ec47c17eb8ebc3eb550b8714"
+    "tag": "v1.3.1",
+    "sha256": "82ab4eb394ad6fae673551c5711f0a1710647444f0bfe8c81be633c290094102"
   },
   "note": {
     "summary": "Commonplace is a book reader and walking audio player for EPUB and PDF files in your vault. It generates paragraph narration on demand using your Google Gemini or OpenAI key, lets you mark sentences and record spoken or typed notes while listening, and keeps each book's highlights and notes in one Markdown file beside the book.",
@@ -32,8 +32,9 @@
     ],
     "differences": [],
     "changed": [
-      "Nothing widened in what the plugin reaches; this update changes the default Google Gemini model used for fallback spoken-note transcription to gemini-transcribe-1."
+      "Nothing widened in what the plugin reaches.",
+      "Adds per-tablet Send and Remove controls, cross-tablet place and highlight deduplication, and multi-line highlight joining when used with the optional reMarkable plugin, and searches passages across every cached book map rather than only the first few books."
     ],
-    "since": "1.2.1"
+    "since": "1.2.2"
   }
 }
