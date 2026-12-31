@@ -1,0 +1,11 @@
+{
+  "id": "reply-comments",
+  "name": "Highlight & comment",
+  "description": "Highlight passages in any chat message and add notes straight into your reply draft.",
+  "author": "Loam community",
+  "kind": [
+    "extension"
+  ],
+  "version": "0.1.0",
+  "link": "https://github.com/kpasargad/loam-reply-comments/tree/v0.1.0"
+}

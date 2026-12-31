@@ -1,0 +1,35 @@
+{
+  "state": "listed",
+  "repo": "kpasargad/loam-reply-comments",
+  "id": "reply-comments",
+  "name": "Highlight & comment",
+  "version": "0.1.0",
+  "tag": "v0.1.0",
+  "commit": "3b97679a238404099477f17428b4dc3ff8fbfc65",
+  "link": "https://github.com/kpasargad/loam-reply-comments/tree/v0.1.0",
+  "reviewed_at": "2026-12-31T14:55:21Z",
+  "standards": "474629cdef56",
+  "model": "gemini-4-argon",
+  "note": {
+    "summary": "Highlight & comment lets you select passages in a chat message, write notes on them, and collect those quoted notes into your reply draft. It runs entirely in your browser and makes no network requests or server changes.",
+    "touches": [
+      "Text you select and the visible message text around it on the page, used to anchor highlights.",
+      "Your unsent reply draft in the active chat panel, to insert or remove quoted note blocks.",
+      "Browser session storage for the open tab, used to remember highlight metadata for each chat while the draft exists."
+    ],
+    "may_change": [
+      "Shows a floating Comment button and note card on desktop, or an inline bar above the message box on phones and narrow windows.",
+      "Draws visual highlights on commented passages in chat messages and adds or removes quoted text in your reply draft.",
+      "Adds a collapsible bar above the message box listing the highlighted notes currently in your draft."
+    ],
+    "worth_knowing": [
+      "Pressing Ctrl+Alt+M or Cmd+Alt+M opens a comment card for the current selection.",
+      "Passage shading uses the browser CSS Custom Highlight feature; if a browser does not support it, notes are still added to your draft without the highlight color.",
+      "Highlight markers are kept only for the current browser tab session, so closing the tab clears the highlight list while leaving your draft text intact."
+    ],
+    "differences": [],
+    "changed": [],
+    "since": ""
+  },
+  "run_url": "https://github.com/loamhq/marketplace/actions/runs/52985632025"
+}

@@ -387,6 +387,45 @@
       }
     },
     {
+      "id": "reply-comments",
+      "name": "Highlight & comment",
+      "description": "Highlight passages in any chat message and add notes straight into your reply draft.",
+      "author": "Loam community",
+      "kind": [
+        "extension"
+      ],
+      "version": "0.1.0",
+      "link": "https://github.com/kpasargad/loam-reply-comments/tree/v0.1.0",
+      "asset": {
+        "tag": "v0.1.0",
+        "sha256": "5ba1feda5837fb31e32f1bc740db1ce64b3da8708644b026c1fec93bdb48c11e"
+      },
+      "review": {
+        "commit": "3b97679a238404099477f17428b4dc3ff8fbfc65",
+        "note": {
+          "summary": "Highlight & comment lets you select passages in a chat message, write notes on them, and collect those quoted notes into your reply draft. It runs entirely in your browser and makes no network requests or server changes.",
+          "touches": [
+            "Text you select and the visible message text around it on the page, used to anchor highlights.",
+            "Your unsent reply draft in the active chat panel, to insert or remove quoted note blocks.",
+            "Browser session storage for the open tab, used to remember highlight metadata for each chat while the draft exists."
+          ],
+          "may_change": [
+            "Shows a floating Comment button and note card on desktop, or an inline bar above the message box on phones and narrow windows.",
+            "Draws visual highlights on commented passages in chat messages and adds or removes quoted text in your reply draft.",
+            "Adds a collapsible bar above the message box listing the highlighted notes currently in your draft."
+          ],
+          "worth_knowing": [
+            "Pressing Ctrl+Alt+M or Cmd+Alt+M opens a comment card for the current selection.",
+            "Passage shading uses the browser CSS Custom Highlight feature; if a browser does not support it, notes are still added to your draft without the highlight color.",
+            "Highlight markers are kept only for the current browser tab session, so closing the tab clears the highlight list while leaving your draft text intact."
+          ]
+        },
+        "folder": "",
+        "version": "0.1.0",
+        "reviewed_at": "2026-12-31"
+      }
+    },
+    {
       "id": "mist-trail",
       "name": "Mist Trail",
       "description": "Waterfall spray, fir shade and cedar bark: a cool, fresh Loam that feels like a morning walk.",
